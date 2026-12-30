@@ -37,7 +37,7 @@ footer{font-size:13px;color:#566a75;margin-top:20px}
 @media(max-width:760px){.grid{grid-template-columns:100%}main{max-width:560px}.hero,form,article{padding:16px}header{height:64px}.hero svg{width:39%}.fields{gap:11px}main{padding:0 12px 26px}}
 @media print{body{background:white}form,button,svg{display:none}.grid{display:block}.hero,.hero p,.hero small{color:black;background:white}}
 [hidden]{display:none!important}
-#tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+#tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
 #tools button{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;padding:13px 2px;border-radius:15px}
 #tools svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 #tools button[aria-pressed=true]{color:#006352;background:#dcf7ef;border-color:#00836f;box-shadow:0 0 0 1px #00836f}
@@ -59,9 +59,17 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 .dark :is(#werror,#err){color:#ffa89b}
 @media(max-width:560px){#tools{gap:8px}#tools button{flex-direction:column;gap:3px;font-size:14px;padding:9px 0}#tools svg{width:29px;height:29px}header b{font-size:20px}}
 @media print{#tools{display:none}body.dark,body.dark article{background:white;color:black}}
+#bars>div{border-top:1px solid #8197a450;padding:12px 0}
+#bars .row{margin-bottom:8px}#bars button{font-size:13px;padding:4px 9px;min-height:34px}
+#morebars{width:100%;color:#007763;border:1px dashed #158674;margin:4px 0 14px}
+.dark #morebars{color:#89ffe2}#steelgo{background:#007863;color:white;flex:1}
+#steelerror{color:#b32e25}.dark #steelerror{color:#ffa69d}
+#steelout .row{flex-wrap:wrap}
+@media(max-width:900px){#tools button{flex-direction:column;gap:4px}}
+@media(max-width:370px){#tools{gap:5px}#tools button{font-size:13px}}
 </style></head><body><main>
 <header><b>Civil<em>Quant</em></b><div style="display:flex;gap:6px"><button id="theme" aria-label="Dark mode">☾</button><button id="lang">English</button></div></header>
-<div class="hero"><small>CIVILQUANT   /   V0.3</small><h1 data-t="নির্মাণের হিসাব|Estimators"></h1><p data-t="আয়তন, মালামাল ও খরচ|Volume, materials & cost"></p>
+<div class="hero"><small>CIVILQUANT   /   V0.4</small><h1 data-t="নির্মাণের হিসাব|Estimators"></h1><p data-t="আয়তন, মালামাল ও খরচ|Volume, materials & cost"></p>
 <svg viewBox="0 0 230 144" aria-hidden="true"><defs><pattern id="g" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" fill="none" stroke="#8de2de" stroke-width=".5"/></pattern></defs>
 <g transform="matrix(1 -.38 .85 .48 -30 60)"><rect x="-40" y="-100" width="350" height="400" fill="url(#g)" opacity=".25"/></g>
 <g stroke="#90ffe3" stroke-linejoin="round"><path d="M23 78L85 113L202 69V47L85 91L23 56Z" fill="#11665f"/><path d="M23 78L85 113V91L23 56Z" fill="#259f8b"/>
@@ -71,6 +79,7 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 <button aria-pressed="true"><svg viewBox="0 0 36 36"><path d="M3 15L22 7L33 13L14 21Z M3 15V22L14 29L33 21V13M14 21V29M9 12L20 18M15 10L26 16M9 18L27 10"/></svg><span data-t="কংক্রিট|Concrete"></span></button>
 <button aria-pressed="false"><svg viewBox="0 0 36 36"><rect x="3" y="6" width="30" height="24" rx="2"/><path d="M3 14H33M3 22H33M18 6V14M11 14V22M25 14V22M18 22V30"/></svg><span data-t="ইট|Bricks"></span></button>
 <button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M4 30L11 10L24 23Z M13 20L18 15L16 13L19 10M18 9L25 2L31 8L24 15Z M20 30H33M26 26H33"/></svg><span data-t="প্লাস্টার|Plaster"></span></button>
+<button aria-pressed="false"><svg viewBox="0 0 36 36"><circle cx="7" cy="22" r="4"/><circle cx="15" cy="29" r="4"/><path d="M4 19L20 3Q27 2 26 9L10 25M12 26L28 10Q35 9 34 16L18 32M9 14L15 20M14 9L20 15M17 21L23 27M22 16L28 22"/></svg><span data-t="রড|Steel"></span></button>
 </div>
 <div class="grid" id="slab"><form id="form" novalidate>
 <h2 data-t="স্ল্যাবের মাপ|Slab dimensions"></h2>
@@ -102,7 +111,18 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 <section><button id="wallgo" data-t="হিসাব করুন ↓|Calculate ↓"></button><button type="button" id="wc" data-t="রিসেট|Reset"></button></section>
 </form>
 <article id="wallout" tabindex="-1" aria-live="polite"></article></div>
-<footer data-t="CivilQuant v0.3 · প্রাথমিক হিসাব। বীম, ফাঁকা অংশ, রড, পানি, শ্রম ও পরিবহন বাদ। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v0.3 · Preliminary estimate. Excludes beams, openings, rebar, water, labour and transport. Does not determine structural design or strength."></footer>
+<div class="grid" id="steel" hidden><form id="steelform" novalidate>
+<h2 data-t="রডের ওজন ও দাম|Rebar weight & cost"></h2>
+<nav><button type="button" id="sm" data-t="মিটার|Metres"></button><button type="button" id="sf" data-t="ফুট|Feet"></button></nav>
+<div id="bars"></div>
+<button type="button" id="morebars" data-t="+ আরেক মাপ যোগ করুন|+ Add another size"></button>
+<div class="fields"><label><span data-t="অতিরিক্ত · %|Extra · %"></span><input id="sx" inputmode="decimal" value="0"></label>
+<label><span data-t="দাম · ৳/kg|Price · ৳/kg"></span><input id="sr" inputmode="decimal" placeholder="—"></label></div>
+<p data-t="দাম ঐচ্ছিক। প্রতি পিসের দৈর্ঘ্যে প্রয়োজনীয় বাঁক ও ল্যাপ নিজে অন্তর্ভুক্ত করুন।|Price is optional. Include bends and laps in each length as applicable."></p>
+<div id="steelerror" role="alert"></div>
+<section><button id="steelgo" data-t="হিসাব করুন ↓|Calculate ↓"></button><button type="button" id="steelreset" data-t="রিসেট|Reset"></button></section>
+</form><article id="steelout" tabindex="-1" aria-live="polite"></article></div>
+<footer data-t="CivilQuant v0.4 · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। পানি, শ্রম ও পরিবহন বাদ। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v0.4 · Preliminary estimate. Slab excludes beams, openings and steel. Water, labour and transport excluded. Does not determine structural design or strength."></footer>
 </main><script>
 const $=id=>document.getElementById(id);
 let en=false,metric=false;
@@ -175,7 +195,7 @@ $('form').onsubmit=e=>{
  if(id){const panel=$(id).closest('details');if(panel)panel.open=true;$(id).focus();return}
  $('out').focus({preventScroll:true});$('out').scrollIntoView({block:'start'});
 };
-$('lang').onclick=()=>{en=!en;labels();wallLabels()};
+$('lang').onclick=()=>{en=!en;labels();wallLabels();steelLabels()};
 $('ft').onclick=()=>units(false);$('mt').onclick=()=>units(true);
 $('clear').onclick=()=>{
  if(!confirm(t('আপনার মাপ ও দাম মুছে নমুনা মান ফিরিয়ে আনবেন?|Clear your entries and restore the example?')))return;
@@ -187,7 +207,7 @@ let mode=0,wm=false;
 const tabs=[...$('tools').querySelectorAll('button')];
 tabs.forEach((button,i)=>button.onclick=()=>{
  mode=i;tabs.forEach((el,k)=>el.setAttribute('aria-pressed',k===i));
- $('slab').hidden=i!==0;$('walls').hidden=i===0;wallLabels();
+ $('slab').hidden=i!==0;$('walls').hidden=i!==1&&i!==2;$('steel').hidden=i!==3;wallLabels();steelLabels();
 });
 function theme(on){
  document.body.classList.toggle('dark',on);
@@ -220,7 +240,7 @@ function wallLabels(){
  $('lab'+id).textContent=t(title)+(u[k]?' · '+u[k]:'');
  if(k>=9)$(id).parentElement.hidden=(k===9?mode!==1:mode!==2);
  });
- if(mode)wallRender();
+ if(mode===1||mode===2)wallRender();
 }
 function wallUnit(next){
  if(wm===next)return;
@@ -286,4 +306,57 @@ $('wc').onclick=()=>{
  }
 };
 wallLabels();
+
+let feet=false,seq=0;
+const rows=()=>Array.from($('bars').children);
+function addSteel(){
+ const n=++seq,el=document.createElement('div');
+ el.dataset.key=n;
+ el.innerHTML='<div class="row"><b></b><button type="button"></button></div><div class="fields"><label><span></span><input inputmode="decimal" id="dia'+n+'" value="12"></label><label><span></span><input inputmode="numeric" id="qty'+n+'" value="'+(rows().length?1:10)+'"></label></div><label style="margin-top:12px"><span></span><input id="len'+n+'" inputmode="decimal" value="'+(feet?40:12)+'"></label>';
+ el.querySelector('button').onclick=()=>{el.remove();steelLabels()};
+ $('bars').append(el);steelLabels();
+}
+function steelLabels(){
+ $('sm').setAttribute('aria-pressed',!feet);$('sf').setAttribute('aria-pressed',feet);
+ rows().forEach((el,i)=>{
+ el.querySelector('b').textContent=t('সারি |Row ')+num(i+1);
+ const btn=el.querySelector('button');btn.hidden=rows().length===1;btn.textContent=t('বাদ দিন|Remove');
+ el.querySelectorAll('span').forEach((e,j)=>e.textContent=[t('ব্যাস · mm|Diameter · mm'),t('সংখ্যা · পিস|Pieces'),t('প্রতি পিসের দৈর্ঘ্য · |Length per piece · ')+(feet?'ft':'m')][j]);
+ });steelCalc();
+}
+function steelUnit(next){
+ if(feet===next)return;
+ for(const el of rows()){
+ const id='len'+el.dataset.key,v=read(id);
+ if(Number.isFinite(v))$(id).value=Number((next?v/.3048:v*.3048).toFixed(10));
+ }
+ feet=next;steelLabels();
+}
+function steelCalc(){
+ const out=$('steelout'),err=$('steelerror'),extra=read('sx'),rate=read('sr'),priced=$('sr').value.trim()!=='';
+ err.textContent='';$('steelform').querySelectorAll('input').forEach(e=>e.removeAttribute('aria-invalid'));
+ function invalid(id,msg){
+ $(id).setAttribute('aria-invalid','true');err.textContent=t(msg);out.textContent=err.textContent;return id;
+ }
+ let mass=0,length=0,pieces=0,items='';
+ for(const el of rows()){
+ const n=el.dataset.key,d=read('dia'+n),q=read('qty'+n),l=read('len'+n);
+ if(!(d>0&&d<=1000))return invalid('dia'+n,'ব্যাস ০ থেকে বেশি ও সর্বোচ্চ ১০০০ মিমি দিন।|Enter a diameter above 0 and up to 1000 mm.');
+ if(!Number.isSafeInteger(q)||q<1||q>1e9)return invalid('qty'+n,'পিসের সংখ্যা ধনাত্মক পূর্ণসংখ্যা দিন (সর্বোচ্চ ১০⁹)।|Use a whole piece count from 1 to 10⁹.');
+ if(!(l>0&&l<=1e9))return invalid('len'+n,'প্রতি পিসের দৈর্ঘ্য যাচাই করুন।|Check length per piece.');
+ const kgm=7850*Math.PI*(d/2000)**2,metres=l*q*(feet?.3048:1),kg=metres*kgm;
+ mass+=kg;pieces+=q;length+=metres;
+ items+='<div class="item"><div class="row"><span>Ø '+num(d)+' mm × '+num(q)+t(' পিস| pcs')+'</span><b>'+num(kg)+' kg</b></div><small>'+num(kgm,4)+' kg/m × '+num(metres,4)+' m</small></div>';
+ }
+ if(!(extra>=0&&extra<=100))return invalid('sx','অতিরিক্ত ০–১০০% দিন।|Extra must be 0–100%.');
+ if(priced&&!(rate>=0&&rate<=1e10))return invalid('sr','প্রতি কেজির দাম যাচাই করুন।|Check price per kg.');
+ const total=mass*(1+extra/100);
+ out.innerHTML='<h2>'+t('রডের হিসাব|Steel estimate')+'</h2><div class="total">'+t('অতিরিক্তসহ ওজন|Weight with extra')+'<strong>'+num(total,3)+' kg</strong>'+num(total/1000,6)+' t · +'+num(extra)+'%</div><b>'+t('মূল তালিকা|Base quantities')+'</b><p>'+num(pieces)+t(' পিস| pcs')+' · '+num(length)+' m · '+num(mass)+' kg</p>'+items+'<h2 style="margin-top:14px">'+(priced?t('আনুমানিক দাম |Estimated cost ')+money(total*rate):t('দাম জানতে প্রতি কেজির দর দিন।|Enter a price per kg for cost.'))+'</h2><p>'+t('নামমাত্র ব্যাস ধরে আনুমানিক ওজন। অতিরিক্ত শতাংশ শুধু ওজন ও দামে যোগ হয়।|Approximation based on nominal diameter. Extra applies only to weight and cost.')+'</p><details><summary>'+t('হিসাবের সূত্র|Formula')+'</summary>kg/m = π × (Ø mm ÷ 2000)² × 7850<p>'+t('ইস্পাতের ঘনত্ব|Steel density')+' = 7850 kg/m³</p></details>';
+ return null;
+}
+$('sm').onclick=()=>steelUnit(false);$('sf').onclick=()=>steelUnit(true);
+$('morebars').onclick=addSteel;$('steelform').oninput=steelCalc;
+$('steelform').onsubmit=e=>{e.preventDefault();const id=steelCalc();if(id)$(id).focus();else{$('steelout').focus({preventScroll:true});$('steelout').scrollIntoView({block:'start'})}};
+$('steelreset').onclick=()=>{if(confirm(t('রডের সব সারি ও দাম রিসেট করবেন?|Reset all steel rows and price?'))){$('steelform').reset();feet=false;$('bars').replaceChildren();addSteel()}};
+addSteel();
 </script></body></html>
