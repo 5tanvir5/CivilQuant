@@ -4,6 +4,14 @@
 
 [Open CivilQuant](https://5tanvir5.github.io/CivilQuant/) · [বাংলা নির্দেশিকা](#বাংলা) · [Report an issue](https://github.com/5tanvir5/CivilQuant/issues/new)
 
+[Give feedback](https://docs.google.com/forms/d/e/1FAIpQLSczhHtNw-OOH8t1tZzoiO4C1JZ4asqRLH5OytXoh9VvUPfU-w/viewform) · [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
+## From measurements to a bill of quantities
+
+Choose a tool, replace the sample dimensions, then add each estimate to the BOQ. Enter local rates and any labour, transport or contingency costs. Check the totals before exporting to Excel or printing to PDF.
+
+**Example slab** — 12 ft × 15 ft × 6 in gives 90 ft³. Add 5% for a total of **94.5 ft³ (2.6759 m³)**. Switch units to compare the same slab in metres.
+
 ## Try a tile estimate
 
 1. Select **English → Tiles → Metres**.
@@ -23,7 +31,7 @@ The calculation uses 12 × 1.05 ÷ 0.36 = 35 tiles. Purchasing whole boxes round
 3. **বাজেট** ট্যাবে প্রতি এককের দর দিন। প্রয়োজনে শ্রম, পরিবহন ও অন্যান্য খরচ যোগ করুন। কোনো দর বাকি থাকলে রিপোর্ট ডাউনলোড করার আগে তা পূরণ করুন।
 4. **বাজেট সংরক্ষণ** চাপলে একই ব্রাউজারের **ইতিহাস** থেকে আবার বাজেট খুলতে পারবেন। কপি রাখতে **Excel** চাপুন অথবা **PDF / Print** থেকে **Save as PDF** বেছে নিন।
 
-## Calculators in v1.0
+## Six calculators
 
 | Tool | Estimate | Important inputs |
 | --- | --- | --- |
@@ -48,6 +56,16 @@ Bricks and plaster share wall dimensions. For concrete, choose either individual
 Download [index.html](https://github.com/5tanvir5/CivilQuant/blob/main/index.html) and open the saved file in a modern browser. No installation or build step is required.
 
 Saved budgets are local to the browser and site. Clearing site data can remove them. A local file and the hosted site may have separate storage. Export an Excel copy for records. PDF output uses the browser print dialog.
+
+## Feedback and privacy
+
+Use **☆ Feedback** for a rating, a correction or a suggestion. The panel loads Google Forms when opened. The app does not populate the form with your budget. Responses go to the form managers and are not displayed on the website. GitHub Issues are public. Avoid identifying information in both channels.
+
+**মতামত দিন** চাপলে Google Form খুলবে। ভুল হিসাব পেলে মাপ, একক, প্রত্যাশিত ফল ও পাওয়া ফল লিখুন। ব্যক্তিগত তথ্য বা গ্রাহকের নথি দেবেন না।
+
+## Automated checks
+
+Run [test_civilquant.py](test_civilquant.py) with Python and Playwright. [Setup instructions](CONTRIBUTING.md) cover installation and the test scope.
 
 ## Contribute
 

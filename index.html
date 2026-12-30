@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CivilQuant · Estimators</title>
+<title>CivilQuant · Construction estimates &amp; BOQ</title>
+<meta name="description" content="Estimate concrete, bricks, plaster, steel, tiles and paint in বাংলা or English. Build a BDT budget and export an Excel workbook or print a PDF.">
+<meta name="theme-color" content="#103646">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#142c39;background:#f1f5f6;font:16px/1.5 system-ui,"Noto Sans Bengali",sans-serif}main{max-width:1020px;margin:auto;padding:0 16px 32px}
 header,.row,nav,section{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -100,9 +102,14 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 #panel iframe{border:0;width:100%;height:60vh;background:white}
 #statusfb{overflow-wrap:anywhere}
 @media print{#panel{display:none!important}}
+.resources{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 6px}
+.resources a{color:#00695c;text-underline-offset:4px;padding:8px 0}
+.dark .resources a{color:#82e8ce}
+#summary,.entry,.row h2{overflow-wrap:anywhere}
+@media print{.resources,#talk{display:none!important}}
 </style></head><body><main>
 <header><b>Civil<em>Quant</em></b><div style="display:flex;gap:6px"><button id="theme" aria-label="Dark mode">☾</button><button id="lang">English</button></div></header>
-<div class="hero"><small>CIVILQUANT   /   V1.1</small><h1 data-t="নির্মাণের হিসাব|Estimators"></h1><p data-t="আয়তন, মালামাল ও খরচ|Volume, materials & cost"></p>
+<div class="hero"><small>CIVILQUANT   /   V1.1.0</small><h1 data-t="নির্মাণের হিসাব|Estimators"></h1><p data-t="আয়তন, মালামাল ও খরচ|Volume, materials & cost"></p>
 <svg viewBox="0 0 230 144" aria-hidden="true"><defs><pattern id="g" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" fill="none" stroke="#8de2de" stroke-width=".5"/></pattern></defs>
 <g transform="matrix(1 -.38 .85 .48 -30 60)"><rect x="-40" y="-100" width="350" height="400" fill="url(#g)" opacity=".25"/></g>
 <g stroke="#90ffe3" stroke-linejoin="round"><path d="M23 78L85 113L202 69V47L85 91L23 56Z" fill="#11665f"/><path d="M23 78L85 113V91L23 56Z" fill="#259f8b"/>
@@ -201,7 +208,12 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 </article>
 <article id="archive" hidden><h2 data-t="সংরক্ষিত বাজেট|Saved budgets"></h2><p data-t="শুধু এই ব্রাউজারে থাকে। ব্রাউজারের ডেটা মুছলে হারাবে। কপি রাখতে Excel ডাউনলোড করুন।|Stored in this browser only. Clearing site data removes history. Download Excel for a copy."></p><div id="historylist"></div></article>
 <div id="paper"></div>
-<footer data-t="CivilQuant v1.1 · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। শ্রম ও পরিবহন আলাদাভাবে যোগ করুন। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v1.1 · Preliminary estimate. Slab excludes beams, openings and steel. Add labour and transport separately. Does not determine structural design or strength."></footer>
+<div class="resources">
+<a href="https://github.com/5tanvir5/CivilQuant#readme" target="_blank" rel="noopener" data-t="ব্যবহারবিধি|User guide"></a>
+<a href="https://github.com/5tanvir5/CivilQuant/issues/new" target="_blank" rel="noopener" data-t="সমস্যা জানান (পাবলিক)|Report a public issue"></a>
+<a href="https://github.com/5tanvir5/CivilQuant/releases" target="_blank" rel="noopener" data-t="আপডেট|Releases"></a>
+</div>
+<footer data-t="CivilQuant v1.1.0 · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। শ্রম ও পরিবহন আলাদাভাবে যোগ করুন। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v1.1.0 · Preliminary estimate. Slab excludes beams, openings and steel. Add labour and transport separately. Does not determine structural design or strength."></footer>
 </main><script>
 const quote=[];const $=id=>document.getElementById(id);
 let en=false,metric=false;
@@ -214,6 +226,8 @@ defs.forEach(([id,name,v],i)=>{
  $(i<4?'dims':i<8?'prices':'params').insertAdjacentHTML('beforeend','<label><span id="lab'+id+'"></span><input autocomplete="off" inputmode="decimal" id="'+id+'" value="'+v+'"></label>');
 });
 function labels(){
+ $('dismiss').setAttribute('aria-label',t('বন্ধ করুন|Close'));
+ $('theme').setAttribute('aria-label',t('ডার্ক মোড|Dark mode'));
  document.documentElement.lang=en?'en':'bn';$('lang').textContent=en?'বাংলা':'English';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  $('ft').setAttribute('aria-pressed',!metric);$('mt').setAttribute('aria-pressed',metric);
@@ -232,7 +246,7 @@ function read(id){
 function units(next){
  if(next===metric)return;
  for(const [id,k] of [['l',.3048],['w',.3048],['h',25.4],['s',1/cf],['a',1/cf]]){
- const v=read(id);if(Number.isFinite(v))$(id).value=+((next?v*k:v/k).toFixed(10));
+ const v=read(id);if(Number.isFinite(v))$(id).value=+((next?v*k:v/k).toPrecision(15));
  }
  metric=next;labels();
 }
@@ -249,7 +263,7 @@ function render(){
  if(bad){out.textContent=t('সঠিক মান দিলে ফলাফল দেখাবে।|Enter valid values to see results.');return bad}
  const base=metric?l*w*h/1000:l*w*h/12*cf,V=base*(1+p/100);
  const [,x,y]=$('mix').value.split(':').map(Number);
- const part=V*f/(1+x+y),kg=part*d,bags=kg/b,count=Math.ceil(bags);
+ const part=V*f/(1+x+y),kg=part*d,bags=kg/b,count=Math.ceil(+bags.toPrecision(14));
  const scale=metric?1:cf,unit=metric?' m³':' ft³',sand=part*x/scale,stone=part*y/scale;
  const costs=[count*c,sand*s,stone*a],sum=costs.reduce((a,b)=>a+b,0);
  quote[0]=[['সিমেন্ট|Cement',count,b+' kg',c],['বালু|Sand',sand,unit,s],['পাথর|Stone',stone,unit,a]];
@@ -327,7 +341,7 @@ function wallUnit(next){
  if(wm===next)return;
  for(const [id,,,k] of wallDefs){
  const factor=({1:.3048,2:.3048**2,4:25.4,11:1/cf})[k],v=read(id);
- if(factor&&Number.isFinite(v))$(id).value=Number((next?v*factor:v/factor).toFixed(10));
+ if(factor&&Number.isFinite(v))$(id).value=Number((next?v*factor:v/factor).toPrecision(15));
  }
  wm=next;wallLabels();
 }
@@ -409,7 +423,7 @@ function steelUnit(next){
  if(feet===next)return;
  for(const el of rows()){
  const id='len'+el.dataset.key,v=read(id);
- if(Number.isFinite(v))$(id).value=Number((next?v/.3048:v*.3048).toFixed(10));
+ if(Number.isFinite(v))$(id).value=Number((next?v/.3048:v*.3048).toPrecision(15));
  }
  feet=next;steelLabels();
 }
@@ -451,6 +465,9 @@ ftDefs.forEach(([id,,v])=>$('finfields').insertAdjacentHTML('beforeend','<label>
 expenses.forEach((x,i)=>$('extras').insertAdjacentHTML('beforeend','<label><span data-t="'+x+'"></span><input inputmode="decimal" id="ex'+i+'" value="0"></label>'));
 const imperial=[false,false],tasks=()=>tabs.map(b=>b.querySelector('span').dataset.t);
 let groups=[],dirty=false;
+window.addEventListener('beforeunload',event=>{
+ if(dirty && groups.length){event.preventDefault();event.returnValue=true}
+});
 function switchPage(){
  $('finish').hidden=mode!==4&&mode!==5;$('book').hidden=mode!==6;$('archive').hidden=mode!==7;$('addpanel').hidden=mode>5;$('supply').hidden=mode!==0;
  $('push').textContent=t('+ বাজেটে যোগ করুন|+ Add to BOQ')+' · '+num(groups.length);
@@ -494,7 +511,7 @@ function finUnit(next){
  if(next===imperial[mode-4])return;
  for(let i=0;i<3;i++){
  const id=ftDefs[(mode-4)*8+i][0],f=.3048**(i===2?2:1),v=read(id);
- if(Number.isFinite(v))$(id).value=Number((next?v/f:v*f).toFixed(10));
+ if(Number.isFinite(v))$(id).value=Number((next?v/f:v*f).toPrecision(15));
  }
  imperial[mode-4]=next;finLabels();
 }
@@ -530,7 +547,8 @@ function drawBook(){
  $('lines').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{if(confirm(t('এই কাজটি বাদ দেবেন?|Remove this group?'))){groups.splice(+btn.dataset.drop,1);dirty=true;drawBook()}});
  totals();
 }
-const round2=x=>Math.round((x+Number.EPSILON)*100)/100;
+// Round decimal ties after scaling, allowing for binary representation error.
+const round2=x=>Math.round(x*100 + Math.abs(x*100)*Number.EPSILON)/100;
 function totals(){
  let sub=0,missing=0;
  const table=[[t('কাজ|Work'),t('বিবরণ|Item'),t('পরিমাণ|Quantity'),t('একক|Unit'),t('দর|Rate'),t('টাকা|BDT')]];
@@ -576,7 +594,7 @@ function historyList(){
  }catch{el.textContent=t('স্টোরেজ পাওয়া যায়নি।|Storage unavailable.')}
 }
 function report(){
- return [['CivilQuant v1.1',projectName()], [new Date().toLocaleDateString('en-GB'),'BOQ · BDT'],...totals(),[t('প্রাথমিক হিসাব|Preliminary estimate')]];
+ return [['CivilQuant v1.1.0',projectName()], [new Date().toLocaleDateString('en-GB'),'BOQ · BDT'],...totals(),[t('প্রাথমিক হিসাব|Preliminary estimate')]];
 }
 $('pdf').onclick=()=>{
  const data=report();$('paper').innerHTML='<h2>CivilQuant · '+clean(projectName())+'</h2><p>'+data[1].join(' · ')+'</p><table>'+data.slice(2).map(r=>'<tr>'+r.map(x=>'<td>'+clean(typeof x==='number'?num(x,6):x)+'</td>').join('')+'</tr>').join('')+'</table>';window.print();
@@ -637,7 +655,7 @@ $('dismiss').onclick=()=>$('panel').close();
 function draftFeedback(){
  const msg=$('messagefb').value.trim();
  if(!msg){$('statusfb').textContent=t('মতামত লিখুন।|Enter feedback first.');$('messagefb').focus();return}
- const title='['+$('kind').value+'] '+$('area').value+' · CivilQuant v1.1';
+ const title='['+$('kind').value+'] '+$('area').value+' · CivilQuant v1.1.0';
  return {title,body:title+'\n'+(rating?'Rating: '+rating+'/5\n':'')+'\n'+msg};
 }
 $('githubfb').onclick=()=>{
