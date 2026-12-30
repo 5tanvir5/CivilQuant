@@ -84,14 +84,45 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 #paper{display:none}
 @media(max-width:400px){#tools{gap:6px}#tools button{font-size:13px}}
 @media print{body main>*{display:none!important}body main #paper{display:block!important;color:#111;background:white}#paper *{color:#111}#paper table{border-collapse:collapse;width:100%;font-size:11px}#paper td,#paper th{padding:6px;border:1px solid #abbac4;overflow-wrap:anywhere;text-align:left}#paper tr{break-inside:avoid}#paper h2{overflow-wrap:anywhere}}
+
+#talk{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 0 0}
+#feedback{background:#007863;color:white;padding:7px 13px;min-height:40px}
+#panel{max-width:550px;width:94%;max-height:90dvh;padding:18px;border:none;border-radius:18px;color:inherit;background:white}
+#panel::backdrop{background:#031623aa}
+.dark #panel{background:#152c3a;color:white}
+#panel label,#panel p{margin:12px 0}
+#panel textarea{display:block;resize:vertical;width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #8199a5;border-radius:10px;margin:5px 0}
+#panel .action{width:100%;margin-top:8px}
+#stars{display:flex;gap:5px;margin:5px 0}
+#stars button{flex:1;font-size:24px;padding:0;color:#75868d}
+#stars .lit{background:#fff4d8;color:#935500;border-color:#e6b239}
+#panel a{color:#007863}.dark #panel a{color:#8bf1cf}
+#panel iframe{border:0;width:100%;height:60vh;background:white}
+#statusfb{overflow-wrap:anywhere}
+@media print{#panel{display:none!important}}
 </style></head><body><main>
 <header><b>Civil<em>Quant</em></b><div style="display:flex;gap:6px"><button id="theme" aria-label="Dark mode">☾</button><button id="lang">English</button></div></header>
-<div class="hero"><small>CIVILQUANT   /   V1.0</small><h1 data-t="নির্মাণের হিসাব|Estimators"></h1><p data-t="আয়তন, মালামাল ও খরচ|Volume, materials & cost"></p>
+<div class="hero"><small>CIVILQUANT   /   V1.1</small><h1 data-t="নির্মাণের হিসাব|Estimators"></h1><p data-t="আয়তন, মালামাল ও খরচ|Volume, materials & cost"></p>
 <svg viewBox="0 0 230 144" aria-hidden="true"><defs><pattern id="g" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" fill="none" stroke="#8de2de" stroke-width=".5"/></pattern></defs>
 <g transform="matrix(1 -.38 .85 .48 -30 60)"><rect x="-40" y="-100" width="350" height="400" fill="url(#g)" opacity=".25"/></g>
 <g stroke="#90ffe3" stroke-linejoin="round"><path d="M23 78L85 113L202 69V47L85 91L23 56Z" fill="#11665f"/><path d="M23 78L85 113V91L23 56Z" fill="#259f8b"/>
 <path d="M23 56L140 12L202 47L85 91Z" fill="#42bba4"/><path d="M23 56L140 12L202 47L85 91Z" fill="url(#g)" transform="translate(0 0)"/>
 <path d="M93 125L210 81M92 120L94 130M209 76L211 86M15 87L77 122M12 90L18 84M74 125L80 119" fill="none"/></g></svg></div>
+<div id="talk"><small data-t="কেমন লাগল CivilQuant?|How was CivilQuant?"></small><button id="feedback" data-t="☆ মতামত দিন|☆ Feedback"></button></div>
+<dialog id="panel" aria-labelledby="fbtitle">
+<div class="row"><h2 id="fbtitle" data-t="আপনার মতামত|Your feedback"></h2><button id="dismiss" aria-label="Close">✕</button></div>
+<div id="privatefb" hidden><p data-t="Google Form-এ পাঠানো উত্তর এই সাইটে প্রকাশ করা হবে না।|Google Form responses will not be posted on this site."></p><a id="goform" target="_blank" rel="noopener noreferrer" data-t="আলাদা ট্যাবে ফর্ম খুলুন ↗|Open form in a new tab ↗"></a><div id="embed"></div></div>
+<div id="publicfb">
+<p data-t="GitHub-এ প্রকাশ করলে সবাই দেখবে। ব্যক্তিগত তথ্য দেবেন না। GitHub অ্যাকাউন্ট না থাকলে লেখাটি কপি করে নির্মাতাকে পাঠাতে পারেন।|GitHub issues are public. Omit personal details. Without GitHub, copy the text to share with the developer."></p>
+<label data-t="রেটিং · ঐচ্ছিক|Rating · optional"></label><div id="stars"></div>
+<label><span data-t="মতামতের ধরন|Type"></span><select id="kind"><option data-t="মন্তব্য|Comment"></option><option data-t="সমস্যা জানান|Bug report"></option><option data-t="নতুন ফিচারের পরামর্শ|Feature request"></option></select></label>
+<label><span data-t="কোন অংশ নিয়ে?|Which tool?"></span><select id="area"></select></label>
+<label><span data-t="বিস্তারিত লিখুন · সর্বোচ্চ ৫০০ অক্ষর|Details · up to 500 characters"></span><textarea id="messagefb" rows="4" maxlength="500"></textarea></label>
+<button id="githubfb" class="action" data-t="GitHub-এ খসড়া খুলুন ↗|Open GitHub draft ↗"></button>
+<p data-t="খসড়া দেখে GitHub-এ Submit চাপলে প্রকাশ হবে।|Review and submit on GitHub to publish."></p>
+<button id="copyfb" data-t="লেখা কপি করুন|Copy feedback"></button>
+<p id="statusfb" role="status"></p><textarea id="manual" hidden readonly></textarea>
+</div></dialog>
 <div id="tools" role="group" aria-label="Calculators">
 <button aria-pressed="true"><svg viewBox="0 0 36 36"><path d="M3 15L22 7L33 13L14 21Z M3 15V22L14 29L33 21V13M14 21V29M9 12L20 18M15 10L26 16M9 18L27 10"/></svg><span data-t="কংক্রিট|Concrete"></span></button>
 <button aria-pressed="false"><svg viewBox="0 0 36 36"><rect x="3" y="6" width="30" height="24" rx="2"/><path d="M3 14H33M3 22H33M18 6V14M11 14V22M25 14V22M18 22V30"/></svg><span data-t="ইট|Bricks"></span></button>
@@ -170,7 +201,7 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 </article>
 <article id="archive" hidden><h2 data-t="সংরক্ষিত বাজেট|Saved budgets"></h2><p data-t="শুধু এই ব্রাউজারে থাকে। ব্রাউজারের ডেটা মুছলে হারাবে। কপি রাখতে Excel ডাউনলোড করুন।|Stored in this browser only. Clearing site data removes history. Download Excel for a copy."></p><div id="historylist"></div></article>
 <div id="paper"></div>
-<footer data-t="CivilQuant v1.0 · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। শ্রম ও পরিবহন আলাদাভাবে যোগ করুন। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v1.0 · Preliminary estimate. Slab excludes beams, openings and steel. Add labour and transport separately. Does not determine structural design or strength."></footer>
+<footer data-t="CivilQuant v1.1 · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। শ্রম ও পরিবহন আলাদাভাবে যোগ করুন। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v1.1 · Preliminary estimate. Slab excludes beams, openings and steel. Add labour and transport separately. Does not determine structural design or strength."></footer>
 </main><script>
 const quote=[];const $=id=>document.getElementById(id);
 let en=false,metric=false;
@@ -545,7 +576,7 @@ function historyList(){
  }catch{el.textContent=t('স্টোরেজ পাওয়া যায়নি।|Storage unavailable.')}
 }
 function report(){
- return [['CivilQuant v1.0',projectName()], [new Date().toLocaleDateString('en-GB'),'BOQ · BDT'],...totals(),[t('প্রাথমিক হিসাব|Preliminary estimate')]];
+ return [['CivilQuant v1.1',projectName()], [new Date().toLocaleDateString('en-GB'),'BOQ · BDT'],...totals(),[t('প্রাথমিক হিসাব|Preliminary estimate')]];
 }
 $('pdf').onclick=()=>{
  const data=report();$('paper').innerHTML='<h2>CivilQuant · '+clean(projectName())+'</h2><p>'+data[1].join(' · ')+'</p><table>'+data.slice(2).map(r=>'<tr>'+r.map(x=>'<td>'+clean(typeof x==='number'?num(x,6):x)+'</td>').join('')+'</tr>').join('')+'</table>';window.print();
@@ -580,4 +611,42 @@ $('excel').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='CivilQuant-BOQ.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
 labels();switchPage();
+
+const formURL='https://docs.google.com/forms/d/e/1FAIpQLSczhHtNw-OOH8t1tZzoiO4C1JZ4asqRLH5OytXoh9VvUPfU-w/viewform';
+let rating=0;
+for(let i=1;i<=5;i++){
+ const b=document.createElement('button');b.textContent='☆';b.setAttribute('aria-label',i+'/5');b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{
+ rating=rating===i?0:i;
+ [...$('stars').children].forEach((el,j)=>{el.classList.toggle('lit',j<rating);el.textContent=j<rating?'★':'☆';el.setAttribute('aria-pressed',j+1===rating)});
+ };
+ $('stars').append(b);
+}
+$('feedback').onclick=()=>{
+ $('area').replaceChildren(...[...tasks(),'সাধারণ|General'].map(x=>new Option(t(x))));
+ $('area').selectedIndex=mode;$('statusfb').textContent='';$('manual').hidden=true;
+ if(formURL){
+ $('publicfb').hidden=true;$('privatefb').hidden=false;$('goform').href=formURL;
+ if(!$('embed').children.length&&formURL.startsWith('https://docs.google.com/forms/')){
+ const frame=document.createElement('iframe');frame.title='CivilQuant Feedback';frame.src=formURL.split('?')[0]+'?embedded=true';$('embed').append(frame);
+ }
+ }
+ $('panel').showModal();
+};
+$('dismiss').onclick=()=>$('panel').close();
+function draftFeedback(){
+ const msg=$('messagefb').value.trim();
+ if(!msg){$('statusfb').textContent=t('মতামত লিখুন।|Enter feedback first.');$('messagefb').focus();return}
+ const title='['+$('kind').value+'] '+$('area').value+' · CivilQuant v1.1';
+ return {title,body:title+'\n'+(rating?'Rating: '+rating+'/5\n':'')+'\n'+msg};
+}
+$('githubfb').onclick=()=>{
+ const d=draftFeedback();if(!d)return;
+ window.open('https://github.com/5tanvir5/CivilQuant/issues/new?'+new URLSearchParams(d),'_blank','noopener,noreferrer');
+};
+$('copyfb').onclick=async()=>{
+ const d=draftFeedback();if(!d)return;
+ try{await navigator.clipboard.writeText(d.body);$('statusfb').textContent=t('কপি হয়েছে। এখন নির্মাতাকে পাঠান।|Copied. Share it with the developer.')}
+ catch{$('manual').hidden=false;$('manual').value=d.body;$('manual').select();$('statusfb').textContent=t('নিচের লেখাটি কপি করুন।|Copy the text below.')}
+};
 </script></body></html>
