@@ -112,13 +112,22 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 .credit a{color:#00695c;text-underline-offset:3px}
 .dark .credit a{color:#82e8ce}
 @media print{.credit{display:none!important}}
+</style><style>
+@media screen{
+body:not(.dark){color:#152b50;background:linear-gradient(175deg,#deeafa,#f5f8fc 520px)}main{max-width:1100px}header b{font-size:24px}header b:before{background:linear-gradient(140deg,#28c7cf 46%,transparent 47% 54%,#2458cb 55%)}body:not(.dark) em{color:#205aca}
+.hero{background:radial-gradient(circle at 83% 90%,#157a98,transparent 39%),linear-gradient(115deg,#0b1f46,#214daa);box-shadow:0 10px 24px #102e671a;padding:clamp(18px,3vw,32px)}.hero small{color:#90f6ef}.hero p{color:#e4efff}.hero h1{margin:8px 0 4px;line-height:1.25;font-size:clamp(23px,4vw,38px)}.hero svg{width:39%}
+#tools{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}#tools button{border-radius:13px;min-height:56px;font-size:15px}#tools svg{width:24px;height:24px}#tools button:nth-child(7),#tools button:nth-child(8){order:2}#tools button[aria-pressed=true],.dark #tools button[aria-pressed=true]{background:#214fbc;color:white;border-color:#214fbc;box-shadow:0 4px 12px #1643be33}#tools button[aria-pressed=true] svg{stroke:#95fff2}
+form,article{min-width:0;box-shadow:0 6px 24px #112b560a}body:not(.dark) :is(form,article,button,input,select){border-color:#d6e0ee}body:not(.dark) :is(summary,nav [aria-pressed=true]){color:#204fb4}body:not(.dark) .total{background:linear-gradient(115deg,#e0efff,#def9f4);color:#10386b}.total strong{font-variant-numeric:tabular-nums}.action,#go,#wallgo,#steelgo,#finishgo{background:#2054c6;color:white}input:focus,select:focus{outline:2px solid #478df2;outline-offset:1px}button{touch-action:manipulation}#talk{margin:10px 0}#mathbox{margin:8px 0;padding:0 14px;border:1px solid #90a8cc55;border-radius:12px}#mathbox summary{padding:10px 0}#mathbox p{margin:0 0 12px}#mathbox output{display:block;padding:10px 0;font-weight:650}#schedule fieldset{min-width:0;border:1px solid #93aacf66;border-radius:12px;margin:14px 0;padding:12px}#schedule legend{font-weight:700}#schedule button{margin-top:9px}.extraGrid .row{flex-wrap:wrap}.extraGrid .fields,#mathbox .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.extraGrid .fields{margin-top:12px}
+@media(max-width:760px){#tools{gap:5px}#tools button{font-size:clamp(11px,3vw,14px);padding:8px 0;min-height:62px;letter-spacing:-.2px}#tools svg{width:22px;height:22px}.hero h1{max-width:66%}.hero svg{right:-2%}main{padding:0 12px 28px}input,select{font-size:16px}.fields{gap:10px}.grid{gap:12px;margin-top:12px}header b{font-size:20px}header button{padding:6px 9px}#tools{margin:10px 0}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .16s,transform .16s,box-shadow .16s}button:active{transform:scale(.98)}@media(hover:hover){#tools button:hover{transform:translateY(-2px);box-shadow:0 4px 10px #24458018}}}
+}@media print{#mathbox{display:none}}
 </style></head><body><main>
 <header><b>Civil<em>Quant</em></b><div style="display:flex;gap:6px"><button id="theme" aria-label="Dark mode">☾</button><button id="lang">English</button></div></header>
-<div class="hero"><small>CIVILQUANT   /   V1.1.0</small><h1 data-t="নির্মাণের হিসাব|Estimators"></h1><p data-t="আয়তন, মালামাল ও খরচ|Volume, materials & cost"></p>
+<div class="hero"><small>CIVILQUANT   /   V1.2.0</small><h1 data-t="নির্মাণের হিসাব|Construction estimates"></h1><p data-t="উপকরণ, পরিমাণ ও বাজেট একসাথে|Materials, quantities & budget in one place"></p>
 <svg viewBox="0 0 230 144" aria-hidden="true"><defs><pattern id="g" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" fill="none" stroke="#8de2de" stroke-width=".5"/></pattern></defs>
 <g transform="matrix(1 -.38 .85 .48 -30 60)"><rect x="-40" y="-100" width="350" height="400" fill="url(#g)" opacity=".25"/></g>
-<g stroke="#90ffe3" stroke-linejoin="round"><path d="M23 78L85 113L202 69V47L85 91L23 56Z" fill="#11665f"/><path d="M23 78L85 113V91L23 56Z" fill="#259f8b"/>
-<path d="M23 56L140 12L202 47L85 91Z" fill="#42bba4"/><path d="M23 56L140 12L202 47L85 91Z" fill="url(#g)" transform="translate(0 0)"/>
+<g stroke="#90ffe3" stroke-linejoin="round"><path d="M23 78L85 113L202 69V47L85 91L23 56Z" fill="#18468d"/><path d="M23 78L85 113V91L23 56Z" fill="#268db9"/>
+<path d="M23 56L140 12L202 47L85 91Z" fill="#2ad0ca"/><path d="M23 56L140 12L202 47L85 91Z" fill="url(#g)" transform="translate(0 0)"/>
 <path d="M93 125L210 81M92 120L94 130M209 76L211 86M15 87L77 122M12 90L18 84M74 125L80 119" fill="none"/></g></svg></div>
 <div id="talk"><small data-t="কেমন লাগল CivilQuant?|How was CivilQuant?"></small><button id="feedback" data-t="☆ মতামত দিন|☆ Feedback"></button></div>
 <dialog id="panel" aria-labelledby="fbtitle">
@@ -140,7 +149,8 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 <button aria-pressed="false"><svg viewBox="0 0 36 36"><rect x="3" y="6" width="30" height="24" rx="2"/><path d="M3 14H33M3 22H33M18 6V14M11 14V22M25 14V22M18 22V30"/></svg><span data-t="ইট|Bricks"></span></button>
 <button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M4 30L11 10L24 23Z M13 20L18 15L16 13L19 10M18 9L25 2L31 8L24 15Z M20 30H33M26 26H33"/></svg><span data-t="প্লাস্টার|Plaster"></span></button>
 <button aria-pressed="false"><svg viewBox="0 0 36 36"><circle cx="7" cy="22" r="4"/><circle cx="15" cy="29" r="4"/><path d="M4 19L20 3Q27 2 26 9L10 25M12 26L28 10Q35 9 34 16L18 32M9 14L15 20M14 9L20 15M17 21L23 27M22 16L28 22"/></svg><span data-t="রড|Steel"></span></button>
-<button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M4 4H32V32H4Z M18 4V32M4 18H32M8 8H13M8 11V14"/></svg><span data-t="টাইলস|Tiles"></span></button><button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M5 5H27V14H5Z M27 9H32V19H16V23M13 23H19V33H13Z"/></svg><span data-t="রং|Paint"></span></button><button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M4 6H32V30H4Z M4 14H32M14 14V30M4 22H32"/></svg><span data-t="বাজেট|BOQ"></span></button><button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M6 10A14 14 0 1 1 5 24M5 4V12H13 M18 9V18L25 22"/></svg><span data-t="ইতিহাস|History"></span></button></div>
+<button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M4 4H32V32H4Z M18 4V32M4 18H32M8 8H13M8 11V14"/></svg><span data-t="টাইলস|Tiles"></span></button><button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M5 5H27V14H5Z M27 9H32V19H16V23M13 23H19V33H13Z"/></svg><span data-t="রং|Paint"></span></button><button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M4 6H32V30H4Z M4 14H32M14 14V30M4 22H32"/></svg><span data-t="বাজেট|BOQ"></span></button><button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M6 10A14 14 0 1 1 5 24M5 4V12H13 M18 9V18L25 22"/></svg><span data-t="ইতিহাস|History"></span></button><button aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 9L18 3L31 9V26L18 33L5 26Z M5 9L18 16L31 9M18 16V33M10 13V24M25 14V25M10 5V1M25 5V1"/></svg><span data-t="আরসিসি|RCC"></span></button><button aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 6H30V28H4Z M4 13H30M12 13V28M20 13V28M4 21H30"/></svg><span data-t="বিবিএস|BBS"></span></button></div>
+<details hidden id="mathbox"><summary  data-t="হিসাবের সূত্র ও একক পরিবর্তন|Formulas & unit converter"></summary><p id="equation"></p><div class="fields"><label><span  data-t="দৈর্ঘ্য|Length"></span><input id="convertValue" inputmode="decimal" value="1"></label><label><span  data-t="একক|Unit"></span><select id="convertUnit"><option>m</option><option>cm</option><option>mm</option><option>ft</option><option>in</option></select></label></div><output id="equiv"></output></details><div class="grid extraGrid" hidden id="rcc"><form id="rccForm" novalidate><h2  data-t="আরসিসি · আয়তাকার অংশ|RCC · rectangular members"></h2><p  data-t="অনুমোদিত নকশার মাপ দিন। রডের ওজন পুরো কাজের জন্য।|Use approved dimensions and the total scheduled steel weight."></p><nav><button type="button" id="rccm" data-t="মিটার|Metres"></button><button type="button" id="rccf" data-t="ফুট|Feet"></button></nav><div class="fields"><label><span  data-t="দৈর্ঘ্য|Length"></span><input id="rl" inputmode="decimal" value="4"></label><label><span  data-t="প্রস্থ|Width"></span><input id="rw" inputmode="decimal" value="0.25"></label><label><span  data-t="গভীরতা|Depth"></span><input id="rh" inputmode="decimal" value="0.4"></label><label><span  data-t="অংশের সংখ্যা|Members"></span><input id="rn" inputmode="decimal" value="2"></label><label><span  data-t="কংক্রিট অতিরিক্ত · %|Concrete extra · %"></span><input id="rx" inputmode="decimal" value="0"></label><label><span  data-t="মোট রড · kg|Total steel · kg"></span><input id="rs" inputmode="decimal" value="0"></label><label><span  data-t="কংক্রিট · ৳/m³|Concrete · ৳/m³"></span><input id="rc" inputmode="decimal" value=""></label><label><span  data-t="রড · ৳/kg|Steel · ৳/kg"></span><input id="rk" inputmode="decimal" value=""></label></div><p  data-t="একই রড BBS থেকে নিলে এখানে ০ রাখুন।|Leave steel at 0 if adding the same bars from BBS."></p><button class="action" style="width:100%;margin-top:16px" data-t="বাজেটে যোগ করুন|Add to BOQ"></button></form><article aria-live="polite" id="rccResult"></article></div><div class="grid extraGrid" hidden id="bbs"><form id="bbsForm" novalidate><h2  data-t="রড কাটার তালিকা · BBS|Bar bending schedule"></h2><p  data-t="অনুমোদিত তালিকার কাটিং দৈর্ঘ্য দিন। বাঁক, হুক ও ল্যাপ নিজে অন্তর্ভুক্ত করুন।|Use approved cut lengths including bends, hooks and laps."></p><nav><button type="button" id="bbsm" data-t="মিটার|Metres"></button><button type="button" id="bbsf" data-t="ফুট|Feet"></button></nav><div id="schedule"></div><button id="another" type="button" data-t="+ রডের সারি|+ Add bar mark"></button><label><span  data-t="রড · ৳/kg|Steel · ৳/kg"></span><input id="bprice" inputmode="decimal" value=""></label><button class="action" style="width:100%;margin-top:16px" data-t="বাজেটে যোগ করুন|Add to BOQ"></button></form><article aria-live="polite" id="bbsResult"></article></div>
 <div class="grid" id="slab"><form id="form" novalidate>
 <h2 data-t="স্ল্যাবের মাপ|Slab dimensions"></h2>
 <nav><button type="button" id="ft" data-t="ফুট ও ইঞ্চি|Feet & inches"></button><button type="button" id="mt" data-t="মিটার ও মিমি|Metres & mm"></button></nav>
@@ -218,7 +228,7 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 <a href="https://github.com/5tanvir5/CivilQuant/issues/new" target="_blank" rel="noopener" data-t="সমস্যা জানান (পাবলিক)|Report a public issue"></a>
 <a href="https://github.com/5tanvir5/CivilQuant/releases" target="_blank" rel="noopener" data-t="আপডেট|Releases"></a>
 </div>
-<footer data-t="CivilQuant v1.1.0 · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। শ্রম ও পরিবহন আলাদাভাবে যোগ করুন। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v1.1.0 · Preliminary estimate. Slab excludes beams, openings and steel. Add labour and transport separately. Does not determine structural design or strength."></footer>
+<footer data-t="CivilQuant v1.2.0 · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। শ্রম ও পরিবহন আলাদাভাবে যোগ করুন। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v1.2.0 · Preliminary estimate. Slab excludes beams, openings and steel. Add labour and transport separately. Does not determine structural design or strength."></footer>
 <div class="credit"><span data-t="তৈরি ও রক্ষণাবেক্ষণে|Created &amp; maintained by"></span> <strong>Tanvir Ahmed Shrabon</strong><br>
 <a href="https://github.com/5tanvir5" target="_blank" rel="noopener">GitHub @5tanvir5</a> · © 2026 CivilQuant · <a href="https://github.com/5tanvir5/CivilQuant/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
 </main><script>
@@ -476,6 +486,7 @@ window.addEventListener('beforeunload',event=>{
  if(dirty && groups.length){event.preventDefault();event.returnValue=true}
 });
 function switchPage(){
+ extraPage();
  $('finish').hidden=mode!==4&&mode!==5;$('book').hidden=mode!==6;$('archive').hidden=mode!==7;$('addpanel').hidden=mode>5;$('supply').hidden=mode!==0;
  $('push').textContent=t('+ বাজেটে যোগ করুন|+ Add to BOQ')+' · '+num(groups.length);
  $('notice').textContent='';
@@ -601,7 +612,7 @@ function historyList(){
  }catch{el.textContent=t('স্টোরেজ পাওয়া যায়নি।|Storage unavailable.')}
 }
 function report(){
- return [['CivilQuant v1.1.0',projectName()], [new Date().toLocaleDateString('en-GB'),'BOQ · BDT'],...totals(),[t('প্রাথমিক হিসাব|Preliminary estimate')]];
+ return [['CivilQuant v1.2.0',projectName()], [new Date().toLocaleDateString('en-GB'),'BOQ · BDT'],...totals(),[t('প্রাথমিক হিসাব|Preliminary estimate')]];
 }
 $('pdf').onclick=()=>{
  const data=report();$('paper').innerHTML='<h2>CivilQuant · '+clean(projectName())+'</h2><p>'+data[1].join(' · ')+'</p><table>'+data.slice(2).map(r=>'<tr>'+r.map(x=>'<td>'+clean(typeof x==='number'?num(x,6):x)+'</td>').join('')+'</tr>').join('')+'</table>';window.print();
@@ -635,6 +646,58 @@ $('excel').onclick=()=>{
  });
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='CivilQuant-BOQ.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
+
+// CivilQuant 1.2 — quantities from supplied dimensions, not structural design.
+const guide=[
+'আয়তন = দৈর্ঘ্য × প্রস্থ × পুরুত্ব × (১ + অতিরিক্ত % ÷ ১০০)। শুকনা আয়তন অনুপাতে ভাগ হয়।|Volume = length × width × thickness × (1 + extra % ÷ 100). Split dry volume by mix ratio.',
+'ইট = নিট ক্ষেত্রফল × স্তর × অতিরিক্ত গুণক ÷ জোড়সহ ইটের মুখের ক্ষেত্রফল। পূর্ণ সংখ্যায় উপরে নিন।|Bricks = net area × layers × extra factor ÷ face area including joints. Round up.',
+'মসলা = নিট ক্ষেত্রফল × পাশ × পুরুত্ব × অতিরিক্ত গুণক।|Wet mortar = net area × sides × thickness × extra factor.',
+'ওজন = মোট মিটার × π × (ব্যাস মিমি ÷ ২০০০)² × ৭৮৫০ × অতিরিক্ত গুণক।|Mass = total metres × π × (diameter in mm ÷ 2000)² × 7850 × extra factor.',
+'বক্স = নিট ক্ষেত্রফল × অতিরিক্ত গুণক ÷ টাইলের ক্ষেত্রফল ÷ প্রতি বক্সের পিস। উপরে পূর্ণসংখ্যা নিন।|Boxes = net area × extra factor ÷ tile area ÷ pieces per box. Round up.',
+'ক্যান = নিট ক্ষেত্রফল × কোট × অতিরিক্ত গুণক ÷ কভারেজ ÷ ক্যানের লিটার। উপরে পূর্ণসংখ্যা নিন।|Cans = net area × coats × extra factor ÷ coverage ÷ litres per can. Round up.', '', '',
+'মোট কংক্রিট = দৈর্ঘ্য × প্রস্থ × গভীরতা × সংখ্যা × (১ + অতিরিক্ত % ÷ ১০০)। ফাঁকা ও ওভারল্যাপ আলাদা করে বাদ দিন।|Gross concrete = L × W × D × count × (1 + extra % ÷ 100). Exclude voids and overlaps in your inputs.',
+'ওজন = পিস × কাটিং দৈর্ঘ্য (মিটার) × π × (ব্যাস মিমি ÷ ২০০০)² × ৭৮৫০।|Mass = pieces × cut length (m) × π × (diameter in mm ÷ 2000)² × 7850.'
+];
+const scales=[1,.01,.001,.3048,.0254],feetX={rcc:false,bbs:false};
+function convertX(){const v=read('convertValue')*scales[$('convertUnit').selectedIndex];$('equiv').textContent=Number.isFinite(v)&&v<=1e10?scales.map((x,i)=>num(v/x,6)+' '+$('convertUnit').options[i].text).join(' · '):t('দৈর্ঘ্য যাচাই করুন|Check length')}
+function extraPage(){
+ $('mathbox').hidden=!guide[mode];$('equation').textContent=t(guide[mode]||'|');convertX();
+ for(const [i,id] of [[8,'rcc'],[9,'bbs']]){ $(id).hidden=mode!==i;if(mode===i)calcX(id) }
+}
+let markX=0;
+function newMark(){const k=++markX;let row=document.createElement('fieldset');row.dataset.k=k;
+ row.innerHTML='<legend>B'+k+'</legend><div class="fields"><label><span>'+t('ব্যাস · mm|Diameter · mm')+'</span><input inputmode="decimal" id="bd'+k+'" value="12"></label><label><span>'+t('পিস|Pieces')+'</span><input inputmode="numeric" id="bnx'+k+'" value="10"></label><label style="grid-column:1/-1"><span></span><input inputmode="decimal" id="bx'+k+'" value="'+(feetX.bbs?10:3)+'"></label></div><button type="button"></button>';
+ row.querySelector('button').onclick=()=>{row.remove();calcX('bbs')};$('schedule').append(row);calcX('bbs')}
+function calcX(id,save=false){
+ const r=id==='rcc',ft=feetX[id],u=ft?'ft':'m',scale=ft?.3048:1,out=$(id+'Result'),items=[];let error=null,html='',totalKg=0;
+ $(id+'m').setAttribute('aria-pressed',!ft);$(id+'f').setAttribute('aria-pressed',ft);
+ function get(k,min,max,int=false,opt=false){const e=$(k),v=read(k),skip=opt&&!e.value.trim(),bad=!skip&&(!(v>=min&&v<=max)||(int&&!Number.isInteger(v)));e.setAttribute('aria-invalid',bad);if(bad&&!error)error=e;return v}
+ const line=(label,value)=>'<div class="item row"><span>'+label+'</span><b>'+value+'</b></div>';
+ const block=(a,b)=>'<div class="total">'+a+'<strong>'+b+'</strong></div>';
+ if(r){
+ ['rl','rw','rh'].forEach((k,j)=>$(k).previousElementSibling.textContent=t(['দৈর্ঘ্য|Length','প্রস্থ|Width','গভীরতা|Depth'][j])+' · '+u);
+ const [l,w,h]=['rl','rw','rh'].map(k=>get(k,.000001,100000)),n=get('rn',1,1e6,true),x=get('rx',0,100),kg=get('rs',0,1e9),rc=get('rc',0,1e9,false,true),rk=get('rk',0,1e9,false,true);
+ const base=l*w*h*n*scale**3,vol=base*(1+x/100);
+ html=block(t('কংক্রিটসহ অতিরিক্ত|Concrete incl. extra'),num(vol,6)+' m³')+line([l,w,h].map(a=>num(a,6)).join(' × ')+' '+u+' × '+num(n),num(base,6)+' m³')+line('+'+num(x)+'%',num(vol/.3048**3,4)+' ft³')+line(t('রড|Steel'),num(kg)+' kg');
+ items.push(['আরসিসি কংক্রিট|RCC concrete',vol,'m³',rc,[l,w,h].join(' × ')+' '+u+' × '+n+' +'+x+'%']);if(kg)items.push(['রড|Steel',kg,'kg',rk]);
+ }else{
+ const rate=get('bprice',0,1e9,false,true),rows=[...$('schedule').children];let metres=0;
+ for(const row of rows){const k=row.dataset.k;row.querySelectorAll('span').forEach((s,i)=>s.textContent=[t('ব্যাস · mm|Diameter · mm'),t('পিস|Pieces'),t('কাটিং দৈর্ঘ্য|Cut length')+' · '+u][i]);const del=row.querySelector('button');del.disabled=rows.length===1;del.textContent=t('সরান|Remove')+' B'+k;
+ const d=get('bd'+k,1,100),q=get('bnx'+k,1,1e6,true),l=get('bx'+k,.000001,10000),m=q*l*scale,kg=m*Math.PI*(d/2000)**2*7850;totalKg+=kg;metres+=m;
+ const label='B'+k+' · Ø'+d+' mm × '+q+' × '+l+' '+u;html+=line(label,num(kg,4)+' kg');items.push(['রড B'+k+'|Steel B'+k,kg,'kg',rate,label])}
+ html=block(t('মোট রড|Total steel'),num(totalKg,4)+' kg')+line(t('মোট দৈর্ঘ্য|Total length'),num(metres,4)+' m')+html;
+ }
+ if(error||items.some(a=>a[1]>1e10||!(a[1]>0))){out.textContent=t('মাপ ও দাম যাচাই করুন। পিস পূর্ণসংখ্যা হতে হবে।|Check dimensions and rates. Counts must be whole numbers.');if(save&&error)error.focus();return}
+ if(items.every(a=>Number.isFinite(a[3])))html+=line(t('উপকরণের খরচ|Material cost'),money(items.reduce((s,a)=>s+a[1]*a[3],0)));
+ out.innerHTML='<h2>'+t(tasks()[r?8:9])+'</h2>'+html+'<p>'+t(guide[r?8:9])+'</p><p>'+t('শুধু পরিমাণের হিসাব। কাঠামোর নকশার জন্য নয়।|Quantity estimate only. Not for structural design.')+'</p>';
+ if(save)addGroup(tasks()[r?8:9],items)
+}
+for(const id of ['rcc','bbs']){
+ $(id+'Form').oninput=()=>calcX(id);$(id+'Form').onsubmit=e=>{e.preventDefault();calcX(id,true)};
+ for(const ft of [false,true])$(id+(ft?'f':'m')).onclick=()=>{if(ft===feetX[id])return;const keys=id==='rcc'?['rl','rw','rh']:[...$('schedule').children].map(row=>'bx'+row.dataset.k);if(keys.some(k=>!Number.isFinite(read(k))))return alert(t('আগে মাপ ঠিক করুন।|Correct dimensions first.'));for(const k of keys)$(k).value=String(+((read(k)*(ft?1/.3048:.3048)).toFixed(10)));feetX[id]=ft;calcX(id)}
+}
+$('another').onclick=newMark;$('convertValue').oninput=$('convertUnit').onchange=convertX;newMark();
+
 labels();switchPage();
 
 const formURL='https://docs.google.com/forms/d/e/1FAIpQLSczhHtNw-OOH8t1tZzoiO4C1JZ4asqRLH5OytXoh9VvUPfU-w/viewform';
@@ -662,7 +725,7 @@ $('dismiss').onclick=()=>$('panel').close();
 function draftFeedback(){
  const msg=$('messagefb').value.trim();
  if(!msg){$('statusfb').textContent=t('মতামত লিখুন।|Enter feedback first.');$('messagefb').focus();return}
- const title='['+$('kind').value+'] '+$('area').value+' · CivilQuant v1.1.0';
+ const title='['+$('kind').value+'] '+$('area').value+' · CivilQuant v1.2.0';
  return {title,body:title+'\n'+(rating?'Rating: '+rating+'/5\n':'')+'\n'+msg};
 }
 $('githubfb').onclick=()=>{
