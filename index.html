@@ -107,6 +107,10 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 .dark .resources a{color:#82e8ce}
 #summary,.entry,.row h2{overflow-wrap:anywhere}
 @media print{.resources,#talk{display:none!important}}
+.credit{font-size:.89rem;line-height:1.9;margin:20px 0;padding:16px 0;border-top:1px solid #81979b60;text-align:center}
+.credit a{color:#00695c;text-underline-offset:3px}
+.dark .credit a{color:#82e8ce}
+@media print{.credit{display:none!important}}
 </style></head><body><main>
 <header><b>Civil<em>Quant</em></b><div style="display:flex;gap:6px"><button id="theme" aria-label="Dark mode">☾</button><button id="lang">English</button></div></header>
 <div class="hero"><small>CIVILQUANT   /   V1.1.0</small><h1 data-t="নির্মাণের হিসাব|Estimators"></h1><p data-t="আয়তন, মালামাল ও খরচ|Volume, materials & cost"></p>
@@ -214,6 +218,8 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 <a href="https://github.com/5tanvir5/CivilQuant/releases" target="_blank" rel="noopener" data-t="আপডেট|Releases"></a>
 </div>
 <footer data-t="CivilQuant v1.1.0 · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। শ্রম ও পরিবহন আলাদাভাবে যোগ করুন। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v1.1.0 · Preliminary estimate. Slab excludes beams, openings and steel. Add labour and transport separately. Does not determine structural design or strength."></footer>
+<div class="credit"><span data-t="তৈরি ও রক্ষণাবেক্ষণে|Created &amp; maintained by"></span> <strong>Tanvir Ahmed Shrabon</strong><br>
+<a href="https://github.com/5tanvir5" target="_blank" rel="noopener">GitHub @5tanvir5</a> · © 2026 CivilQuant · <a href="https://github.com/5tanvir5/CivilQuant/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
 </main><script>
 const quote=[];const $=id=>document.getElementById(id);
 let en=false,metric=false;

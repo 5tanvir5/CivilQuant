@@ -67,6 +67,10 @@ Use **☆ Feedback** for a rating, a correction or a suggestion. The panel loads
 
 Run [test_civilquant.py](test_civilquant.py) with Python and Playwright. [Setup instructions](CONTRIBUTING.md) cover installation and the test scope.
 
+## Maintainer
+
+Created and maintained by **Tanvir Ahmed Shrabon** ([@5tanvir5](https://github.com/5tanvir5)). For calculation questions, please include your units and sample measurements in a [GitHub issue](https://github.com/5tanvir5/CivilQuant/issues/new).
+
 ## Contribute
 
 [Open an issue](https://github.com/5tanvir5/CivilQuant/issues/new) with the calculator name, units, input values, expected result and actual result. For display issues, include the browser and screen size. Remove personal information from screenshots.
