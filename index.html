@@ -67,9 +67,26 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 #steelout .row{flex-wrap:wrap}
 @media(max-width:900px){#tools button{flex-direction:column;gap:4px}}
 @media(max-width:370px){#tools{gap:5px}#tools button{font-size:13px}}
+#tools{gap:8px}#tools button{padding:9px 1px}#tools svg{width:28px;height:28px}
+#finishgo,.action{background:#007863;color:white;border:none;flex:1}
+#addpanel{margin-top:14px;border:1px dashed #79b7ad;border-radius:16px;padding:16px}
+#addpanel button{width:100%;margin-top:10px}
+#book,#archive{margin-top:15px}
+#book .row,#archive .row{flex-wrap:wrap}
+#book button,#archive button{font-size:14px}
+#book input{font-size:16px}
+#lines .entry{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #7893a44a}
+#lines b{display:block}#lines .entry span{font-size:14px}
+#book h2,#archive h2{margin:10px 0}
+#book .fields{margin:12px 0}
+#book button:disabled{opacity:.5}
+#notice,#finisherr{color:#9b4022}.dark #notice,.dark #finisherr{color:#ffb698}
+#paper{display:none}
+@media(max-width:400px){#tools{gap:6px}#tools button{font-size:13px}}
+@media print{body main>*{display:none!important}body main #paper{display:block!important;color:#111;background:white}#paper *{color:#111}#paper table{border-collapse:collapse;width:100%;font-size:11px}#paper td,#paper th{padding:6px;border:1px solid #abbac4;overflow-wrap:anywhere;text-align:left}#paper tr{break-inside:avoid}#paper h2{overflow-wrap:anywhere}}
 </style></head><body><main>
 <header><b>Civil<em>Quant</em></b><div style="display:flex;gap:6px"><button id="theme" aria-label="Dark mode">☾</button><button id="lang">English</button></div></header>
-<div class="hero"><small>CIVILQUANT   /   V0.4</small><h1 data-t="নির্মাণের হিসাব|Estimators"></h1><p data-t="আয়তন, মালামাল ও খরচ|Volume, materials & cost"></p>
+<div class="hero"><small>CIVILQUANT   /   V1.0</small><h1 data-t="নির্মাণের হিসাব|Estimators"></h1><p data-t="আয়তন, মালামাল ও খরচ|Volume, materials & cost"></p>
 <svg viewBox="0 0 230 144" aria-hidden="true"><defs><pattern id="g" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" fill="none" stroke="#8de2de" stroke-width=".5"/></pattern></defs>
 <g transform="matrix(1 -.38 .85 .48 -30 60)"><rect x="-40" y="-100" width="350" height="400" fill="url(#g)" opacity=".25"/></g>
 <g stroke="#90ffe3" stroke-linejoin="round"><path d="M23 78L85 113L202 69V47L85 91L23 56Z" fill="#11665f"/><path d="M23 78L85 113V91L23 56Z" fill="#259f8b"/>
@@ -80,7 +97,7 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 <button aria-pressed="false"><svg viewBox="0 0 36 36"><rect x="3" y="6" width="30" height="24" rx="2"/><path d="M3 14H33M3 22H33M18 6V14M11 14V22M25 14V22M18 22V30"/></svg><span data-t="ইট|Bricks"></span></button>
 <button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M4 30L11 10L24 23Z M13 20L18 15L16 13L19 10M18 9L25 2L31 8L24 15Z M20 30H33M26 26H33"/></svg><span data-t="প্লাস্টার|Plaster"></span></button>
 <button aria-pressed="false"><svg viewBox="0 0 36 36"><circle cx="7" cy="22" r="4"/><circle cx="15" cy="29" r="4"/><path d="M4 19L20 3Q27 2 26 9L10 25M12 26L28 10Q35 9 34 16L18 32M9 14L15 20M14 9L20 15M17 21L23 27M22 16L28 22"/></svg><span data-t="রড|Steel"></span></button>
-</div>
+<button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M4 4H32V32H4Z M18 4V32M4 18H32M8 8H13M8 11V14"/></svg><span data-t="টাইলস|Tiles"></span></button><button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M5 5H27V14H5Z M27 9H32V19H16V23M13 23H19V33H13Z"/></svg><span data-t="রং|Paint"></span></button><button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M4 6H32V30H4Z M4 14H32M14 14V30M4 22H32"/></svg><span data-t="বাজেট|BOQ"></span></button><button aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M6 10A14 14 0 1 1 5 24M5 4V12H13 M18 9V18L25 22"/></svg><span data-t="ইতিহাস|History"></span></button></div>
 <div class="grid" id="slab"><form id="form" novalidate>
 <h2 data-t="স্ল্যাবের মাপ|Slab dimensions"></h2>
 <nav><button type="button" id="ft" data-t="ফুট ও ইঞ্চি|Feet & inches"></button><button type="button" id="mt" data-t="মিটার ও মিমি|Metres & mm"></button></nav>
@@ -122,9 +139,40 @@ body.dark{color-scheme:dark;background:#0c1a24;color:#e4f0f4}
 <div id="steelerror" role="alert"></div>
 <section><button id="steelgo" data-t="হিসাব করুন ↓|Calculate ↓"></button><button type="button" id="steelreset" data-t="রিসেট|Reset"></button></section>
 </form><article id="steelout" tabindex="-1" aria-live="polite"></article></div>
-<footer data-t="CivilQuant v0.4 · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। পানি, শ্রম ও পরিবহন বাদ। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v0.4 · Preliminary estimate. Slab excludes beams, openings and steel. Water, labour and transport excluded. Does not determine structural design or strength."></footer>
+<div class="grid" id="finish" hidden><form id="finishform" novalidate>
+<h2 id="ftitle"></h2>
+<nav><button type="button" id="fmet" data-t="মিটার|Metres"></button><button type="button" id="ffeet" data-t="ফুট|Feet"></button></nav>
+<div class="fields" id="finfields"></div>
+<p id="finhint"></p><p id="finisherr" role="alert"></p>
+<section><button id="finishgo" data-t="হিসাব করুন ↓|Calculate ↓"></button><button type="button" id="finishreset" data-t="রিসেট|Reset"></button></section>
+</form><article id="finresult" tabindex="-1" aria-live="polite"></article></div>
+<div id="addpanel">
+<label><span data-t="কাজের নাম · ঐচ্ছিক|Work label · optional"></span><input id="zone" maxlength="60" placeholder="A-01"></label>
+<label id="supply"><span data-t="কংক্রিটের খরচ বেছে নিন|Concrete pricing method"></span><select id="supplytype"><option data-t="আলাদা মালামাল|Individual materials"></option><option data-t="শুধু রেডিমিক্স|Ready-mix only"></option></select></label>
+<button class="action" id="push"></button>
+<p data-t="প্রতিবার যোগ করলে নতুন কাজ হিসেবে গণনা হবে।|Each addition counts as a separate task."></p>
+</div>
+<article id="book" hidden>
+<h2 data-t="প্রকল্পের বাজেট ও BOQ|Project budget & BOQ"></h2>
+<label><span data-t="প্রকল্পের নাম|Project name"></span><input id="project" maxlength="80" placeholder="CivilQuant"></label>
+<div class="total" id="summary" aria-live="polite"></div>
+<p data-t="নিচে প্রতি এককের দাম লিখুন। বিনামূল্যে হলে ০ লিখুন।|Enter unit rates below. Enter 0 for free items."></p>
+<div id="lines"></div>
+<details><summary data-t="+ অন্য কাজ বা মালামাল|+ Custom work or material"></summary>
+<label><span data-t="নাম|Name"></span><input id="custom" maxlength="70"></label>
+<div class="fields"><label><span data-t="পরিমাণ|Quantity"></span><input id="quantity" inputmode="decimal" value="1"></label><label><span data-t="একক|Unit"></span><input id="uom" maxlength="16" value="pcs"></label></div>
+<button id="customadd" data-t="যোগ করুন|Add item"></button></details>
+<h2 data-t="অন্যান্য খরচ|Other costs"></h2><div class="fields" id="extras"></div>
+<section><button id="save" class="action" data-t="বাজেট সংরক্ষণ|Save budget"></button><button id="fresh" data-t="নতুন|New"></button></section>
+<section><button id="pdf" style="flex:1">PDF / Print</button><button id="excel" style="flex:1">Excel ↓</button></section>
+<p id="notice" role="status"></p>
+<p data-t="PDF পেতে Print থেকে Save as PDF বেছে নিন। ইতিহাসে শুধু এই বাজেট ও যোগ করা কাজগুলো থাকবে।|Choose Save as PDF in Print. History saves the budget and added items only."></p>
+</article>
+<article id="archive" hidden><h2 data-t="সংরক্ষিত বাজেট|Saved budgets"></h2><p data-t="শুধু এই ব্রাউজারে থাকে। ব্রাউজারের ডেটা মুছলে হারাবে। কপি রাখতে Excel ডাউনলোড করুন।|Stored in this browser only. Clearing site data removes history. Download Excel for a copy."></p><div id="historylist"></div></article>
+<div id="paper"></div>
+<footer data-t="CivilQuant v1.0 · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। শ্রম ও পরিবহন আলাদাভাবে যোগ করুন। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v1.0 · Preliminary estimate. Slab excludes beams, openings and steel. Add labour and transport separately. Does not determine structural design or strength."></footer>
 </main><script>
-const $=id=>document.getElementById(id);
+const quote=[];const $=id=>document.getElementById(id);
 let en=false,metric=false;
 const t=s=>s.split('|')[+en],num=(n,d=3)=>n.toLocaleString(en?'en-US':'bn-BD',{maximumFractionDigits:d}),money=x=>'৳'+num(x,2);
 const defs=[
@@ -173,6 +221,8 @@ function render(){
  const part=V*f/(1+x+y),kg=part*d,bags=kg/b,count=Math.ceil(bags);
  const scale=metric?1:cf,unit=metric?' m³':' ft³',sand=part*x/scale,stone=part*y/scale;
  const costs=[count*c,sand*s,stone*a],sum=costs.reduce((a,b)=>a+b,0);
+ quote[0]=[['সিমেন্ট|Cement',count,b+' kg',c],['বালু|Sand',sand,unit,s],['পাথর|Stone',stone,unit,a]];
+ quote[8]=[['রেডিমিক্স|Ready-mix',V,'m³',r]];
  const item=(name,q,i,note='')=>'<div class="item"><div class="row"><span>'+t(name)+'</span><b>'+q+'</b></div><small>'+note+(Number.isFinite(costs[i])?' · '+money(costs[i]):'')+'</small></div>';
  out.innerHTML='<h2>'+t('হিসাবের ফলাফল|Estimate')+'</h2><div class="total">'+t('মোট কংক্রিট|Total concrete')+'<strong>'+num(V,4)+' m³</strong>'+num(V/cf,4)+' ft³ · +'+num(p)+'%</div>'+
  '<small>'+num(l)+' × '+num(w)+(metric?' m':' ft')+' × '+num(h)+(metric?' mm':' in')+' · '+$('mix').value+'</small>'+
@@ -195,7 +245,7 @@ $('form').onsubmit=e=>{
  if(id){const panel=$(id).closest('details');if(panel)panel.open=true;$(id).focus();return}
  $('out').focus({preventScroll:true});$('out').scrollIntoView({block:'start'});
 };
-$('lang').onclick=()=>{en=!en;labels();wallLabels();steelLabels()};
+$('lang').onclick=()=>{en=!en;labels();wallLabels();steelLabels();switchPage()};
 $('ft').onclick=()=>units(false);$('mt').onclick=()=>units(true);
 $('clear').onclick=()=>{
  if(!confirm(t('আপনার মাপ ও দাম মুছে নমুনা মান ফিরিয়ে আনবেন?|Clear your entries and restore the example?')))return;
@@ -207,7 +257,7 @@ let mode=0,wm=false;
 const tabs=[...$('tools').querySelectorAll('button')];
 tabs.forEach((button,i)=>button.onclick=()=>{
  mode=i;tabs.forEach((el,k)=>el.setAttribute('aria-pressed',k===i));
- $('slab').hidden=i!==0;$('walls').hidden=i!==1&&i!==2;$('steel').hidden=i!==3;wallLabels();steelLabels();
+ $('slab').hidden=i!==0;$('walls').hidden=i!==1&&i!==2;$('steel').hidden=i!==3;wallLabels();steelLabels();switchPage();
 });
 function theme(on){
  document.body.classList.toggle('dark',on);
@@ -278,13 +328,13 @@ function wallRender(){
  if(brick){
  const face=(v.bl+v.bj)*(v.bh+v.bj)*k*k,raw=area*v.bn/face;
  const n=Math.ceil(+((raw*extra).toPrecision(14)));
- html+=total('আনুমানিক ইট|Estimated bricks',num(n)+t(' টি| pcs'),'+'+num(v.we)+'%')+info+
+ quote[1]=[['ইট|Brick',n,'pcs',v.bp]];html+=total('আনুমানিক ইট|Estimated bricks',num(n)+t(' টি| pcs'),'+'+num(v.we)+'%')+info+
  row('অতিরিক্তের আগে|Before extra',num(raw,2))+
  row('ইটের দাম|Brick cost',v.bp===undefined?t('দাম দিন|Enter price'):money(n*v.bp))+
  '<p>'+t('জোড়সহ প্রতি ইটের মুখের ক্ষেত্রফল|Face area including joints')+' ≈ '+num(face,6)+' m²</p><p>'+t('নিট ক্ষেত্রফল × স্তর ÷ প্রতি ইটের মুখের ক্ষেত্রফল। অতিরিক্ত যোগ করে পূর্ণ ইট ধরা হয়েছে। গাঁথুনির মসলা বাদ।|Net area × layers ÷ face area. Extra is added before rounding up. Mortar excluded.')+'</p>';
  }else{
  const wet=area*v.pn*v.pt*k*extra,dry=wet*v.pf,part=dry/(1+v.pr),kg=part*v.pd,bags=Math.ceil(+(kg/v.pb).toPrecision(14)),sand=part*v.pr/(wm?1:cf);
- html+=total('প্লাস্টারের ক্ষেত্রফল|Plaster area',num(net*v.pn)+unit,num(v.pn)+t(' পাশ| side(s)'))+info+
+ quote[2]=[['সিমেন্ট|Cement',bags,v.pb+' kg',v.pc],['বালু|Sand',sand,wm?'m³':'ft³',v.ps]];html+=total('প্লাস্টারের ক্ষেত্রফল|Plaster area',num(net*v.pn)+unit,num(v.pn)+t(' পাশ| side(s)'))+info+
  row('ভেজা মসলা|Wet mortar','+'+num(v.we)+'% · '+num(wet,5)+' m³')+
  row('শুকনা আয়তন|Dry volume',num(dry,5)+' m³')+
  row('সিমেন্ট|Cement',num(bags)+t(' ব্যাগ| bags'))+'<small>'+num(kg,2)+' kg ≈ '+num(kg/v.pb,2)+t(' ব্যাগ| bags')+'</small>'+
@@ -338,14 +388,14 @@ function steelCalc(){
  function invalid(id,msg){
  $(id).setAttribute('aria-invalid','true');err.textContent=t(msg);out.textContent=err.textContent;return id;
  }
- let mass=0,length=0,pieces=0,items='';
+ quote[3]=[];let mass=0,length=0,pieces=0,items='';
  for(const el of rows()){
  const n=el.dataset.key,d=read('dia'+n),q=read('qty'+n),l=read('len'+n);
  if(!(d>0&&d<=1000))return invalid('dia'+n,'ব্যাস ০ থেকে বেশি ও সর্বোচ্চ ১০০০ মিমি দিন।|Enter a diameter above 0 and up to 1000 mm.');
  if(!Number.isSafeInteger(q)||q<1||q>1e9)return invalid('qty'+n,'পিসের সংখ্যা ধনাত্মক পূর্ণসংখ্যা দিন (সর্বোচ্চ ১০⁹)।|Use a whole piece count from 1 to 10⁹.');
  if(!(l>0&&l<=1e9))return invalid('len'+n,'প্রতি পিসের দৈর্ঘ্য যাচাই করুন।|Check length per piece.');
  const kgm=7850*Math.PI*(d/2000)**2,metres=l*q*(feet?.3048:1),kg=metres*kgm;
- mass+=kg;pieces+=q;length+=metres;
+ quote[3].push(['রড|Steel',kg*(1+extra/100),'kg',rate,'Ø '+d+' mm × '+q+' × '+l+(feet?' ft':' m')+' +'+extra+'%']);mass+=kg;pieces+=q;length+=metres;
  items+='<div class="item"><div class="row"><span>Ø '+num(d)+' mm × '+num(q)+t(' পিস| pcs')+'</span><b>'+num(kg)+' kg</b></div><small>'+num(kgm,4)+' kg/m × '+num(metres,4)+' m</small></div>';
  }
  if(!(extra>=0&&extra<=100))return invalid('sx','অতিরিক্ত ০–১০০% দিন।|Extra must be 0–100%.');
@@ -359,4 +409,175 @@ $('morebars').onclick=addSteel;$('steelform').oninput=steelCalc;
 $('steelform').onsubmit=e=>{e.preventDefault();const id=steelCalc();if(id)$(id).focus();else{$('steelout').focus({preventScroll:true});$('steelout').scrollIntoView({block:'start'})}};
 $('steelreset').onclick=()=>{if(confirm(t('রডের সব সারি ও দাম রিসেট করবেন?|Reset all steel rows and price?'))){$('steelform').reset();feet=false;$('bars').replaceChildren();addSteel()}};
 addSteel();
+const clean=x=>String(x).replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';');
+const ftDefs=[
+ ['tl','দৈর্ঘ্য|Length',4],['tw','প্রস্থ|Width',3],['to','বাদ যাবে|Deduction',0],['tx','অতিরিক্ত · %|Extra · %',5],
+ ['ta','টাইলের দৈর্ঘ্য · mm|Tile length · mm',600],['tb','টাইলের প্রস্থ · mm|Tile width · mm',600],['tn','প্রতি বক্সে পিস|Pieces per box',4],['tr','দাম · ৳/বক্স|Price · ৳/box',''],
+ ['yl','মোট দৈর্ঘ্য|Total length',10],['yw','উচ্চতা|Height',3],['yo','দরজা ও জানালা|Openings',2],['yx','অতিরিক্ত · %|Extra · %',5],
+ ['ya','প্রতি কোট · m²/L|Coverage · m²/L',10],['yb','কোট সংখ্যা|Coats',2],['yn','প্রতি ক্যান · L|Can size · L',4],['yr','দাম · ৳/ক্যান|Price · ৳/can','']];
+const expenses=['শ্রম · ৳|Labour · ৳','পরিবহন · ৳|Transport · ৳','অন্যান্য · ৳|Other · ৳','অনিশ্চিত খরচ · %|Contingency · %'];
+ftDefs.forEach(([id,,v])=>$('finfields').insertAdjacentHTML('beforeend','<label><span id="lab'+id+'"></span><input inputmode="decimal" id="'+id+'" value="'+v+'"></label>'));
+expenses.forEach((x,i)=>$('extras').insertAdjacentHTML('beforeend','<label><span data-t="'+x+'"></span><input inputmode="decimal" id="ex'+i+'" value="0"></label>'));
+const imperial=[false,false],tasks=()=>tabs.map(b=>b.querySelector('span').dataset.t);
+let groups=[],dirty=false;
+function switchPage(){
+ $('finish').hidden=mode!==4&&mode!==5;$('book').hidden=mode!==6;$('archive').hidden=mode!==7;$('addpanel').hidden=mode>5;$('supply').hidden=mode!==0;
+ $('push').textContent=t('+ বাজেটে যোগ করুন|+ Add to BOQ')+' · '+num(groups.length);
+ $('notice').textContent='';
+ if(mode===4||mode===5)finLabels();
+ if(mode===6)drawBook();
+ if(mode===7)historyList();
+}
+function finLabels(){
+ const ft=imperial[mode-4],u=ft?'ft':'m';
+ $('ftitle').textContent=t(tasks()[mode]);$('fmet').setAttribute('aria-pressed',!ft);$('ffeet').setAttribute('aria-pressed',ft);
+ ftDefs.forEach(([id,title],i)=>{
+ $(id).parentElement.hidden=Math.floor(i/8)!==mode-4;
+ $('lab'+id).textContent=t(title)+(i%8<3?' · '+u+(i%8===2?'²':''):'');
+ });
+ $('finhint').textContent=t(mode===4?'ক্ষেত্রফল ধরে পূর্ণ বক্স। কাটিংয়ের জন্য অতিরিক্ত শতাংশ দিন।|Area estimate in whole boxes. Allow extra for cutting.':'কৌটার লেবেল অনুযায়ী প্রতি কোটের কভারেজ দিন। প্রাইমার বাদ।|Enter coverage per coat from the paint label. Primer excluded.');
+ finCalc();
+}
+function finCalc(){
+ const tile=mode===4,base=tile?0:8,ft=imperial[mode-4],out=$('finresult'),vals=[];
+ $('finisherr').textContent='';
+ function fail(i){
+ const id=ftDefs[base+i][0];$(id).setAttribute('aria-invalid',true);
+ $('finisherr').textContent=$('lab'+id).textContent+t(' — সঠিক মান দিন।| — Check value.');out.textContent='—';return id;
+ }
+ for(let i=0;i<8;i++){
+ const id=ftDefs[base+i][0],v=read(id);$(id).setAttribute('aria-invalid',false);vals.push(v);
+ if(i===7&&!$(id).value.trim())continue;
+ if(!Number.isFinite(v)||v>1e10||v<0||(!v&&![2,3,7].includes(i))||(i===3&&v>100)||((tile?i===6:i===5)&&!Number.isInteger(v)))return fail(i);
+ }
+ const [l,w,o,x,a,b,n,r]=vals,area=(l*w-o)*(ft?.3048**2:1);
+ if(area<=0)return fail(2);
+ const need=area*(1+x/100)*(tile?1e6/(a*b):b/a),qty=Math.ceil(+(need/n).toPrecision(13));
+ if(!Number.isSafeInteger(qty)||qty<1)return fail(4);
+ const detail=tile?a+' × '+b+' mm · '+n+' pcs':n+' L · '+b+' coats';
+ quote[mode]=[[tasks()[mode],qty,tile?'box':'can',r,detail]];
+ out.innerHTML='<h2>'+t('হিসাবের ফলাফল|Estimate')+'</h2><div class="total"><strong>'+num(qty)+t(tile?' বক্স| boxes':' ক্যান| cans')+'</strong>'+num(qty*n)+(tile?' pcs':' L')+'</div><p>'+t('নিট ক্ষেত্রফল|Net area')+' · '+num(area,4)+' m²</p><p>'+t('অতিরিক্তসহ দরকার|Required with extra')+' · '+(tile?num(Math.ceil(+need.toPrecision(13)))+' pcs':num(need)+' L')+'</p><h2>'+(Number.isFinite(r)?money(qty*r):t('দাম ঐচ্ছিক|Price optional'))+'</h2>';
+ return null;
+}
+function finUnit(next){
+ if(next===imperial[mode-4])return;
+ for(let i=0;i<3;i++){
+ const id=ftDefs[(mode-4)*8+i][0],f=.3048**(i===2?2:1),v=read(id);
+ if(Number.isFinite(v))$(id).value=Number((next?v/f:v*f).toFixed(10));
+ }
+ imperial[mode-4]=next;finLabels();
+}
+$('fmet').onclick=()=>finUnit(false);$('ffeet').onclick=()=>finUnit(true);
+$('finishform').oninput=finCalc;
+$('finishform').onsubmit=e=>{e.preventDefault();const id=finCalc();if(id)$(id).focus();else $('finresult').scrollIntoView()};
+$('finishreset').onclick=()=>{if(confirm(t('নমুনা মাপ ফিরিয়ে আনবেন?|Restore example values?'))){ftDefs.slice((mode-4)*8,(mode-3)*8).forEach(([id,,v])=>$(id).value=v);imperial[mode-4]=false;finLabels()}};
+function openTab(i){tabs[i].click();$('tools').scrollIntoView()}
+function addGroup(name,data){
+ groups.push({name,lines:data.map(([title,q,u,r,note])=>({title,q,u:u.trim(),rate:Number.isFinite(r)?String(r):'',note:note||''}))});
+ dirty=true;openTab(6);
+}
+$('push').onclick=()=>{
+ const bad=[render,wallRender,wallRender,steelCalc,finCalc,finCalc][mode]();
+ if(bad){const e=$(bad),d=e.closest('details');if(d)d.open=true;e.focus();return}
+ const items=quote[mode===0&&$('supplytype').selectedIndex?8:mode];
+ if(!items.length||items.some(a=>!Number.isFinite(a[1])||a[1]<=0))return alert(t('মাপ যাচাই করুন।|Check dimensions.'));
+ const label=$('zone').value.trim().replaceAll('|','/');
+ const name=tasks()[mode].split('|').map(x=>x+(label?' · '+label:'')).join('|');
+ addGroup(name,items);$('zone').value='';
+};
+$('customadd').onclick=()=>{
+ const q=read('quantity'),title=$('custom').value.trim().replaceAll('|','/'),u=$('uom').value.trim();
+ if(!title||!u||!(q>0&&q<=1e10))return alert(t('নাম, পরিমাণ ও একক দিন।|Enter a name, quantity and unit.'));
+ addGroup('অন্যান্য|Custom',[[title+'|'+title,q,u]]);$('custom').value='';$('quantity').value=1;
+};
+const unitName=u=>u.endsWith(' kg')?t('ব্যাগ|bag')+' ('+u+')':({box:t('বক্স|box'),can:t('ক্যান|can'),pcs:t('টি|pcs')})[u]||u;
+function drawBook(){
+ $('lines').innerHTML=groups.map((g,i)=>'<div class="row"><h2>'+num(i+1)+'. '+clean(t(g.name))+'</h2><button data-drop="'+i+'">'+t('বাদ দিন|Remove')+'</button></div>'+g.lines.map((l,j)=>{
+ const k=i+'_'+j;
+ return '<div class="entry"><div><b>'+clean(t(l.title))+'</b><small>'+clean(l.note)+'</small><div>'+num(l.q,6)+' '+clean(unitName(l.u))+'</div><span id="amt'+k+'"></span></div><label>'+t('দর · ৳|Rate · ৳')+'<input inputmode="decimal" id="rt'+k+'" value="'+clean(l.rate)+'"></label></div>';
+ }).join('')).join('')||'<p>'+t('ক্যালকুলেটর থেকে বাজেটে যোগ করুন অথবা নিচে অন্য কাজ যোগ করুন।|Add estimates from a calculator or a custom item below.')+'</p>';
+ $('lines').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{if(confirm(t('এই কাজটি বাদ দেবেন?|Remove this group?'))){groups.splice(+btn.dataset.drop,1);dirty=true;drawBook()}});
+ totals();
+}
+const round2=x=>Math.round((x+Number.EPSILON)*100)/100;
+function totals(){
+ let sub=0,missing=0;
+ const table=[[t('কাজ|Work'),t('বিবরণ|Item'),t('পরিমাণ|Quantity'),t('একক|Unit'),t('দর|Rate'),t('টাকা|BDT')]];
+ groups.forEach((g,i)=>g.lines.forEach((l,j)=>{
+ const k=i+'_'+j,id='rt'+k,r=read(id);l.rate=$(id).value;
+ const ok=r>=0&&r<=1e12&&Number.isSafeInteger(Math.round(r*l.q*100));
+ const amount=ok?round2(r*l.q):0;sub+=amount;if(!ok)missing++;
+ $(id).setAttribute('aria-invalid',!ok);$('amt'+k).textContent=ok?money(amount):t('দর বাকি|Rate needed');
+ table.push([t(g.name),t(l.title)+' '+l.note,l.q,unitName(l.u),ok?r:'',ok?amount:'']);
+ }));
+ table.push([t('উপমোট|Subtotal'),'','','','',round2(sub)]);
+ const extra=expenses.map((x,i)=>{
+ const id='ex'+i,v=read(id),ok=v>=0&&v<=(i===3?100:1e12);
+ $(id).setAttribute('aria-invalid',!ok);if(!ok)missing++;return ok?v:0;
+ });
+ for(let i=0;i<3;i++){const n=round2(extra[i]);sub+=n;table.push([t(expenses[i]),'','','','',n])}
+ const reserve=round2(sub*extra[3]/100),total=round2(sub+reserve);
+ table.push([t(expenses[3])+' '+extra[3],'','','','',reserve],[t('মোট|Total'),'','','','',total]);
+ $('summary').innerHTML=t(missing?'অসম্পূর্ণ বাজেট · বাকি ঘর |Incomplete · fields remaining ':'মোট আনুমানিক খরচ|Estimated total')+(missing?num(missing):'')+'<strong>'+money(total)+'</strong>'+t('কাজের সংখ্যা · |Work groups · ')+num(groups.length)+(missing?'<br>'+t('শুধু পূরণ করা দামের হিসাব।|Only valid prices included.'):'');
+ $('pdf').disabled=$('excel').disabled=!!missing||!groups.length;
+ return table;
+}
+$('book').oninput=()=>{dirty=true;$('notice').textContent='';totals()};
+const key='cq-boq-v1',projectName=()=>$('project').value.trim()||'CivilQuant';
+function stored(){return JSON.parse(localStorage.getItem(key)||'[]')}
+function loadBudget(s){
+ groups=s.groups;$('project').value=s.name;s.extra.forEach((x,i)=>$('ex'+i).value=x);dirty=false;openTab(6);
+}
+$('fresh').onclick=()=>{if(confirm(t('বর্তমান বাজেট সরিয়ে নতুন বাজেট খুলবেন?|Replace the current budget with a blank one?')))loadBudget({name:'',groups:[],extra:[0,0,0,0]})};
+$('save').onclick=()=>{
+ totals();if(!groups.length){$('notice').textContent=t('আগে একটি কাজ যোগ করুন।|Add an item first.');return}
+ try{
+ const all=stored();all.unshift({name:projectName(),date:Date.now(),groups,extra:expenses.map((_,i)=>$('ex'+i).value)});
+ localStorage.setItem(key,JSON.stringify(all));dirty=false;$('notice').textContent=t('ইতিহাসে সংরক্ষিত হয়েছে।|Saved to history.');
+ }catch{$('notice').textContent=t('সংরক্ষণ করা যায়নি। ব্রাউজারের স্টোরেজ যাচাই করুন।|Unable to save. Check browser storage.')}
+};
+function historyList(){
+ const el=$('historylist');
+ try{
+ const all=stored();el.innerHTML=all.map((s,i)=>'<div class="item"><b>'+clean(s.name)+'</b><p>'+new Date(s.date).toLocaleString(en?'en-GB':'bn-BD')+' · '+num(s.groups.length)+t(' কাজ| groups')+'</p><section><button data-open="'+i+'">'+t('খুলুন|Open')+'</button><button data-delete="'+i+'">'+t('মুছুন|Delete')+'</button></section></div>').join('')||'<p>'+t('এখনো কোনো বাজেট নেই।|No saved budgets yet.')+'</p>';
+ el.querySelectorAll('[data-open]').forEach(btn=>btn.onclick=()=>{if(!dirty||confirm(t('সংরক্ষণ না করা পরিবর্তন হারাবে। খুলবেন?|Discard unsaved changes and open?')))loadBudget(all[+btn.dataset.open])});
+ el.querySelectorAll('[data-delete]').forEach(btn=>btn.onclick=()=>{if(confirm(t('এই কপি মুছবেন?|Delete this copy?'))){all.splice(+btn.dataset.delete,1);localStorage.setItem(key,JSON.stringify(all));historyList()}});
+ }catch{el.textContent=t('স্টোরেজ পাওয়া যায়নি।|Storage unavailable.')}
+}
+function report(){
+ return [['CivilQuant v1.0',projectName()], [new Date().toLocaleDateString('en-GB'),'BOQ · BDT'],...totals(),[t('প্রাথমিক হিসাব|Preliminary estimate')]];
+}
+$('pdf').onclick=()=>{
+ const data=report();$('paper').innerHTML='<h2>CivilQuant · '+clean(projectName())+'</h2><p>'+data[1].join(' · ')+'</p><table>'+data.slice(2).map(r=>'<tr>'+r.map(x=>'<td>'+clean(typeof x==='number'?num(x,6):x)+'</td>').join('')+'</tr>').join('')+'</table>';window.print();
+};
+// Minimal uncompressed ZIP for offline OOXML exports.
+function workbookZip(files){
+ const enc=new TextEncoder(),chunks=[],directory=[];
+ const u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)];
+ let offset=0,dirSize=0;
+ for(const [path,text] of Object.entries(files)){
+ const name=enc.encode(path),data=enc.encode(text);let crc=-1;
+ for(const x of data){crc^=x;for(let k=0;k<8;k++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ const common=[20,0,0,0,0,0,0,0,33,0,...u32(~crc),...u32(data.length),...u32(data.length),...u16(name.length),0,0];
+ const header=new Uint8Array([80,75,3,4,...common,...name]);
+ const entry=new Uint8Array([80,75,1,2,20,0,...common,...Array(10).fill(0),...u32(offset),...name]);
+ chunks.push(header,data);directory.push(entry);offset+=header.length+data.length;dirSize+=entry.length;
+ }
+ const count=u16(directory.length);
+ return new Blob([...chunks,...directory,new Uint8Array([80,75,5,6,0,0,0,0,...count,...count,...u32(dirSize),...u32(offset),0,0])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+$('excel').onclick=()=>{
+ const ns='http://schemas.openxmlformats.org/',main=ns+'spreadsheetml/2006/main',rel=ns+'officeDocument/2006/relationships';
+ const link=(kind,path)=>'<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/'+kind+'" Target="'+path+'"/></Relationships>';
+ const cells=report().map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,k)=>'<c r="'+String.fromCharCode(65+k)+(i+1)+'" '+(typeof v==='number'?'t="n"><v>'+v+'</v>':'t="inlineStr"><is><t>'+clean(v).replace(/[\x00-\x08\x0B-\x1F]/g,'')+'</t></is>')+'</c>').join('')+'</row>').join('');
+ const file=workbookZip({
+ '[Content_Types].xml':'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+ '_rels/.rels':link('officeDocument','xl/workbook.xml'),
+ 'xl/workbook.xml':'<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><sheets><sheet name="BOQ" sheetId="1" r:id="rId1"/></sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':link('worksheet','worksheets/sheet1.xml'),
+ 'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+main+'"><cols><col min="1" max="2" width="38" customWidth="1"/><col min="3" max="6" width="18" customWidth="1"/></cols><sheetData>'+cells+'</sheetData></worksheet>'
+ });
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='CivilQuant-BOQ.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+labels();switchPage();
 </script></body></html>
