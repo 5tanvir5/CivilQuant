@@ -6,6 +6,15 @@
 
 [Give feedback](https://docs.google.com/forms/d/e/1FAIpQLSczhHtNw-OOH8t1tZzoiO4C1JZ4asqRLH5OytXoh9VvUPfU-w/viewform) · [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
+## v1.2.0 · RCC, BBS and formulas
+
+Open **Formulas & unit converter** on any calculator to see its method and convert lengths between m, cm, mm, ft and in. The converter is independent of the form. In RCC and BBS, switch between metres and feet to convert the entered dimensions. Diameters stay in mm and concrete rates use BDT/m³.
+
+- **RCC** — Two 4 × 0.25 × 0.4 m members give 0.8 m³ before extra. Adjust inputs for voids or intersections. Leave steel at zero if you add it separately from BBS.
+- **BBS** — Ten 12 mm bars cut to 3 m each weigh approximately 26.6344 kg. Enter final cut lengths from approved drawings. The tool does not determine reinforcement, hook lengths or bend allowances.
+
+**বাংলা** — আরসিসিতে আয়তাকার অংশের মাপ ও সংখ্যা দিন। বিবিএসে অনুমোদিত নকশা থেকে বাঁক, হুক ও ল্যাপসহ কাটিং দৈর্ঘ্য দিন। একই রড বাজেটে একবারই যোগ করুন। সূত্র দেখতে ক্যালকুলেটরের উপরের অংশ খুলুন।
+
 ## From measurements to a bill of quantities
 
 Choose a tool, replace the sample dimensions, then add each estimate to the BOQ. Enter local rates and any labour, transport or contingency costs. Check the totals before exporting to Excel or printing to PDF.
@@ -26,12 +35,12 @@ The calculation uses 12 × 1.05 ÷ 0.36 = 35 tiles. Purchasing whole boxes round
 
 [ক্যালকুলেটর খুলুন](https://5tanvir5.github.io/CivilQuant/)। ইংরেজি দেখা গেলে **বাংলা** চাপুন।
 
-1. কংক্রিট, ইট, প্লাস্টার, রড, টাইলস বা রং বেছে নিন। নমুনা মাপের জায়গায় নিজের মাপ লিখুন।
+1. কংক্রিট, ইট, প্লাস্টার, রড, টাইলস, রং, আরসিসি বা বিবিএস বেছে নিন। নমুনা মাপের জায়গায় নিজের মাপ লিখুন।
 2. **হিসাব করুন** চাপুন। ফলাফল দেখে কাজের নাম লিখে **বাজেটে যোগ করুন** চাপুন। একই কাজ দুবার যোগ করলে খরচও দুবার ধরা হবে।
 3. **বাজেট** ট্যাবে প্রতি এককের দর দিন। প্রয়োজনে শ্রম, পরিবহন ও অন্যান্য খরচ যোগ করুন। কোনো দর বাকি থাকলে রিপোর্ট ডাউনলোড করার আগে তা পূরণ করুন।
 4. **বাজেট সংরক্ষণ** চাপলে একই ব্রাউজারের **ইতিহাস** থেকে আবার বাজেট খুলতে পারবেন। কপি রাখতে **Excel** চাপুন অথবা **PDF / Print** থেকে **Save as PDF** বেছে নিন।
 
-## Six calculators
+## Eight calculators
 
 | Tool | Estimate | Important inputs |
 | --- | --- | --- |
@@ -41,6 +50,8 @@ The calculation uses 12 × 1.05 ÷ 0.36 = 35 tiles. Purchasing whole boxes round
 | Steel | Nominal rebar mass and cost | Diameter in mm, piece length and count for each row |
 | Tiles | Pieces and whole boxes | Net area, tile dimensions, allowance and box size |
 | Paint | Litres and whole cans | Net area, coats, coverage per coat and can size |
+| RCC | Gross rectangular concrete volume and optional scheduled steel | Length, width, depth, member count, allowance and rates |
+| BBS | Total cut length and nominal weight by bar mark | Approved cut length including bends, hooks and laps, diameter and pieces |
 
 Bricks and plaster share wall dimensions. For concrete, choose either individual materials or ready-mix when adding to the bill of quantities (BOQ). Add other work as custom items. Each addition creates a separate group. To revise quantities, remove the old group and add the revised calculation.
 
@@ -62,6 +73,15 @@ Saved budgets are local to the browser and site. Clearing site data can remove t
 Use **☆ Feedback** for a rating, a correction or a suggestion. The panel loads Google Forms when opened. The app does not populate the form with your budget. Responses go to the form managers and are not displayed on the website. GitHub Issues are public. Avoid identifying information in both channels.
 
 **মতামত দিন** চাপলে Google Form খুলবে। ভুল হিসাব পেলে মাপ, একক, প্রত্যাশিত ফল ও পাওয়া ফল লিখুন। ব্যক্তিগত তথ্য বা গ্রাহকের নথি দেবেন না।
+
+The hosted page uses GoatCounter for aggregate page visits with a fixed page path and title. Calculator values are not included in the page-view configuration.
+
+## Feedback and roadmap
+
+Six initial form responses all rated CivilQuant 5/5. Five selected Yes and one selected Maybe for recommending it. This small set of submissions is not a count of unique users. Requests for clearer formulas, unit handling, mobile usability and more estimation tools informed v1.2.0.
+
+- [ ] [Expand regression coverage for quantities, conversions and mobile layouts](https://github.com/5tanvir5/CivilQuant/issues/1).
+- [ ] Explore foundation quantities and multi-storey BOQ grouping with worked examples.
 
 ## Automated checks
 
