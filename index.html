@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script data-goatcounter="https://civilquant-5tanvir5.goatcounter.com/count" data-goatcounter-settings='{"path":"/CivilQuant/","title":"CivilQuant","referrer":""}' async src="https://gc.zgo.at/count.js"></script>
-<title>CivilQuant · Construction estimates &amp; BOQ</title>
+<title>CivilQuant Studio · Construction estimates &amp; BOQ</title>
 <meta name="description" content="Estimate concrete, bricks, plaster, steel, tiles and paint in বাংলা or English. Build a BDT budget and export an Excel workbook or print a PDF.">
-<meta name="theme-color" content="#103646">
-<style>
+<link rel="preload" href="cq-architecture.webp" as="image"><meta name="theme-color" content="#102f2b">
+<style>@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
+
 *{box-sizing:border-box}body{margin:0;color:#142c39;background:#f1f5f6;font:16px/1.5 system-ui,"Noto Sans Bengali",sans-serif}main{max-width:1020px;margin:auto;padding:0 16px 32px}
 header,.row,nav,section{display:flex;align-items:center;justify-content:space-between;gap:10px}
 header{height:74px}header b{font-size:22px;letter-spacing:-1px}header b:before{content:"";display:inline-block;width:21px;height:21px;background:linear-gradient(140deg,#0fc6a0 46%,transparent 47% 54%,#006c64 55%);border-radius:6px;margin-right:8px;vertical-align:-2px}
@@ -150,15 +151,105 @@ form,article{min-width:0;box-shadow:0 6px 24px #112b560a}body:not(.dark) :is(for
 #paper svg{max-height:250px}
 @media print{#paper svg{display:block!important}}
 @media(prefers-reduced-motion:reduce){#progressbar,.hero svg{animation:none!important}.cqcard{transition:none!important}}
+@media screen{
+:root{--ink:#132e29;--muted:#53665f;--canvas:#f5f6f1;--card:#fff;--line:#dbe1d8;--accent:#185f50;--lime:#dcf58a;--deep:#102f2b;--soft:#e9efe7;--shade:0 12px 34px -18px #132c2424}
+body.dark{--ink:#eff5ed;--muted:#b2c3bc;--canvas:#0e1c19;--card:#162a26;--line:#30443f;--soft:#213b34;--accent:#cde991}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body:not(.dark),body.dark{margin:0;color:var(--ink);background:var(--canvas);font-family:Manrope,"Noto Sans Bengali",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body main{max-width:1376px;margin:auto;padding:0 clamp(18px,4.5vw,74px) 20px}
+#mast{height:84px;position:relative;gap:18px}
+#mast .brand{display:flex;align-items:center;font:800 26px/1 Manrope,system-ui;letter-spacing:-1.5px;color:var(--ink);text-decoration:none}
+.brand svg{width:34px;height:36px;margin-right:10px}.brand span{color:var(--accent)}
+.toplinks,.utilities,.ctas{display:flex;gap:12px;align-items:center}
+#mast button,#dock button{background:transparent;color:inherit;border:none;display:flex;justify-content:center;align-items:center;padding:7px 10px;font-size:15px;min-height:40px}
+#mast button:hover,#dock button:hover{background:var(--soft)}
+#mast #lang{border:1px solid var(--line);border-radius:40px;padding:5px 16px;font-size:14px}
+#mast .utilities{gap:3px}#mast #theme{margin-right:7px}
+#finder:not([hidden]){background:var(--card);border:1px solid var(--line);padding:12px 20px;border-radius:18px;margin-bottom:16px;box-shadow:var(--shade)}
+#finder .cqsearch{margin:0}#hits:not(:empty){padding:14px 0 4px}
+.banner{isolation:isolate;position:relative;background:#122e29;border-radius:26px;overflow:hidden;color:white;display:flex;align-items:center;min-height:clamp(355px,31vw,447px)}
+.banner:before,.banner:after{content:"";position:absolute;inset:0;z-index:-1}
+.banner:before{background:url('cq-architecture.webp') 50% 50%/cover no-repeat;animation:buildIn 1.4s cubic-bezier(.21,.72,.31,1)}
+.banner:after{background:linear-gradient(90deg,rgba(5,27,24,.91),rgba(6,28,25,.69) 33%,rgba(6,28,25,.04) 72%)}
+@keyframes buildIn{from{transform:scale(1.045);opacity:.45}}
+.copy{width:65%;padding:44px clamp(28px,4.3vw,68px)}
+.overline{font:700 11px/1.2 Manrope,system-ui;letter-spacing:2.4px;color:var(--accent);display:flex;align-items:center;gap:10px}
+.banner .overline{color:#ebf1e7}.overline i{width:25px;height:2px;background:var(--lime)}
+.banner h1{max-width:none;margin:23px 0 11px;color:#fff;font-size:clamp(43px,4.25vw,66px);line-height:1.21;letter-spacing:-.035em;font-weight:700}
+html[lang=en] .banner h1{letter-spacing:-.057em;line-height:1.09}
+body main .banner h1 em{font-style:normal;color:var(--lime)}
+body main .banner p{margin:0;color:#e3ebe5;max-width:450px;font-size:16px;line-height:1.65}
+.ctas{margin-top:26px}.ctas button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;padding:10px 21px;font-size:15px;min-height:48px}
+body main .ctas button:first-child{background:var(--lime);color:#152f22;border:0}
+.ctas button:first-child span+span{font-size:21px;line-height:1}
+body main .ctas button+button{color:white;border:1px solid #ffffff66;background:#14291f45;backdrop-filter:blur(12px)}
+.ctas button:hover{transform:translateY(-2px)}
+#cqmenu{margin:16px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#cqmenu button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;gap:14px;font-size:15px;line-height:1.45;padding:18px 16px;position:relative;letter-spacing:-.02em;box-shadow:0 3px 9px #102c2103}
+#cqmenu button:after{content:"↗";position:absolute;right:15px;top:12px;font-weight:400;color:var(--muted);font-size:17px}
+#cqmenu svg{width:26px;height:26px;color:var(--accent)}
+#cqmenu button:hover{transform:translateY(-3px);box-shadow:var(--shade)}
+#cqmenu button[aria-pressed=true],#cqmenu button[aria-pressed=true] svg,#cqmenu button[aria-pressed=true]:after{background:#1c4b41;color:#e0f5a1}
+#cqmenu button:last-child{order:-1}
+#calcTop{margin:46px 0 21px;display:flex;align-items:end;justify-content:space-between;gap:8px}
+#calcTop h2{font-size:clamp(24px,2.3vw,34px);line-height:1.3;letter-spacing:-.035em;margin:9px 0 0}
+#calcTop button{border:0;background:none;color:var(--accent);font-size:15px;padding:4px 0}
+#tools{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:0 0 16px}
+body main #tools button{flex-direction:column;gap:6px;min-height:83px;padding:10px 2px;font-size:14px;border-radius:13px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#tools button svg{width:26px;height:26px;stroke:var(--accent)}
+body main #tools button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep);box-shadow:0 5px 14px #173e3022}
+body main #tools button[aria-pressed=true] svg{stroke:var(--lime)}
+body main #tools button:hover{border-color:var(--accent)}
+body main #mathbox{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:2px 16px}
+body main :is(form,article,#studio){background:var(--card);border:1px solid var(--line);box-shadow:var(--shade);border-radius:20px;padding:clamp(18px,2.2vw,32px)}
+body main #studio{margin-top:16px}
+.grid{gap:20px}.grid h2,#studio h2{font-size:21px;letter-spacing:-.025em}
+body main :is(input,select,nav){background:var(--canvas);color:var(--ink);border-color:var(--line)}
+body main :is(input,select){min-height:48px;padding:11px 13px;border-radius:11px}
+body main input[type=checkbox]{min-height:auto}
+body main :is(label,p,small,footer){color:var(--muted)}
+body main :is(summary,.resources a,.credit a,#cost,#studio a,#clear){color:var(--accent)}
+body main nav button[aria-pressed=true]{background:var(--card);color:var(--accent);box-shadow:0 2px 5px #132e2912}
+body main .total{background:linear-gradient(125deg,#123e34,#1e5647);color:#e3ede9;border-radius:15px;padding:24px}
+body main .total strong{color:var(--lime);font-size:clamp(30px,3.2vw,43px);margin-top:4px}
+body main .total small{color:white}
+body main :is(.action,#go,#wallgo,#steelgo,#finishgo,#feedback,#cqadd,#addline,#cqsend){background:#184b40;color:white;border-color:transparent;border-radius:12px}
+body main :is(#addpanel,.cqscene){background:var(--soft);border-color:var(--line)}
+body main #studio .cqscene{background-color:#103c34;background-image:linear-gradient(#a2d9c115 1px,transparent 1px),linear-gradient(90deg,#a2d9c115 1px,transparent 1px);background-size:22px 22px}
+body main .cqmetric strong{font-size:20px;color:var(--accent)}
+#talk{margin:35px 0 16px;border-top:1px solid var(--line);padding-top:22px}
+#dock{display:none}
+@media(max-width:1000px){#mast .toplinks{gap:0}#mast .toplinks button{font-size:14px;padding:7px}#cqmenu{grid-template-columns:repeat(3,1fr)}#cqmenu button{flex-direction:row;align-items:center;justify-content:flex-start;padding:15px 12px;gap:10px;font-size:14px}#cqmenu button:after{display:none}#cqmenu svg{flex:none}#tools{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:820px){#mast .toplinks{display:none}#dock{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding:5px 6px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -9px 22px #18372d0b}#dock button{flex:1;flex-direction:column;gap:3px;font-size:12px;font-weight:600;line-height:1.5;padding:5px 0}#dock svg{width:21px;height:21px}#dock button[aria-current=true]{color:var(--accent);background:var(--soft)}body main{padding-bottom:95px}html{scroll-padding-bottom:88px}.copy{width:77%}}
+@media(max-width:640px){
+body main{padding-left:14px;padding-right:14px}#mast{height:68px;gap:3px}#mast .brand{font-size:21px;letter-spacing:-1.2px}.brand svg{width:28px;margin-right:6px}#mast .utilities{gap:0}#mast .utilities button{padding:4px 8px}#mast #theme{margin-right:4px}#mast #lang{font-size:13px;padding:3px 10px;min-height:34px}
+.banner{border-radius:20px;min-height:366px;align-items:end}
+.banner:before{background-position:78% 40%}
+.banner:after{background:linear-gradient(0deg,#0c2926 1%,#0b2825e6 32%,#0d262469 72%,transparent),linear-gradient(90deg,#0b292693,transparent 92%)}
+.copy{width:100%;padding:24px 20px}.banner h1{font-size:clamp(33px,8.8vw,44px);margin:15px 0 10px;line-height:1.24}html[lang=en] .banner h1{font-size:clamp(27px,8.1vw,40px)}
+body main .banner p{font-size:14px;max-width:310px}.overline{font-size:10px;letter-spacing:1.7px}.ctas{margin-top:20px;gap:8px}.ctas button{padding:9px 14px;font-size:14px;gap:6px;min-height:44px}
+#cqmenu{gap:7px;margin:12px 0}#cqmenu button{padding:13px 5px;flex-direction:column;justify-content:flex-start;text-align:center;gap:8px;font-size:13px;border-radius:13px}#cqmenu svg{width:23px;height:23px}
+#calcTop{margin:28px 0 13px;align-items:center}#calcTop h2{font-size:22px}#calcTop button{font-size:13px;white-space:nowrap}
+body main #tools button{font-size:12px;min-height:68px;gap:5px;padding:8px 0}#tools button svg{width:23px;height:23px}body main #mathbox summary{font-size:14px}
+#studio .cqgrid{display:block}#studio .cqgrid>div+div{margin-top:16px}
+}
+@media(max-width:365px){.ctas button{font-size:12px;padding:8px 10px}#mast .brand{font-size:19px}#mast .utilities button{padding:4px 6px}#calcTop h2{font-size:19px}#cqmenu button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.banner:before{animation:none}}
+}
+@media print{#dock,.banner,#mast,#calcTop{display:none!important}}
 </style></head><body><main>
-<header><b>Civil<em>Quant</em></b><div style="display:flex;gap:6px"><button id="theme" aria-label="Dark mode">☾</button><button id="lang">English</button></div></header><div id="progressbar"></div>
-<div class="hero"><small>CIVILQUANT   /   V1.2.0 + STUDIO</small><h1 data-t="নির্মাণের হিসাব|Construction estimates"></h1><p data-t="উপকরণ, পরিমাণ ও বাজেট একসাথে|Materials, quantities & budget in one place"></p>
-<svg viewBox="0 0 230 144" aria-hidden="true"><defs><pattern id="g" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" fill="none" stroke="#8de2de" stroke-width=".5"/></pattern></defs>
-<g transform="matrix(1 -.38 .85 .48 -30 60)"><rect x="-40" y="-100" width="350" height="400" fill="url(#g)" opacity=".25"/></g>
-<g stroke="#90ffe3" stroke-linejoin="round"><path d="M23 78L85 113L202 69V47L85 91L23 56Z" fill="#18468d"/><path d="M23 78L85 113V91L23 56Z" fill="#268db9"/>
-<path d="M23 56L140 12L202 47L85 91Z" fill="#2ad0ca"/><path d="M23 56L140 12L202 47L85 91Z" fill="url(#g)" transform="translate(0 0)"/>
-<path d="M93 125L210 81M92 120L94 130M209 76L211 86M15 87L77 122M12 90L18 84M74 125L80 119" fill="none"/></g></svg></div>
-<div id="finder"></div><div id="cqmenu"></div><div id="studio" hidden></div><div id="talk"><small data-t="কেমন লাগল CivilQuant?|How was CivilQuant?"></small><button id="feedback" data-t="☆ মতামত দিন|☆ Feedback"></button></div>
+<header id="mast"><a class="brand" href="#mast" aria-label="CivilQuant"><svg viewBox="0 0 40 42" aria-hidden="true"><path fill="currentColor" d="M2 11 20 1l18 10-7 4-11-6-11 6v13l11 6 6-3 7 4-13 7L2 32Z"/><path fill="#9da838" d="m13 17 7-4 17 10v9L20 22l-7 4Z"/></svg>Civil<span>Quant</span></a>
+<div class="toplinks"><button data-jump="calc" data-t="ক্যালকুলেটর|Calculators"></button><button data-jump="1" data-t="প্রজেক্ট|Projects"></button><button data-jump="2" data-t="গবেষণা|Research"></button><button data-jump="4" data-t="সহায়তা|Help"></button></div>
+<div class="utilities"><button id="magnify" aria-label="Search tools" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="theme" aria-label="Dark mode">☾</button><button id="lang">English</button></div></header>
+<div id="finder" hidden></div>
+<div class="banner">
+<div class="copy"><div class="overline"><i></i>CIVILQUANT &nbsp; / &nbsp; STUDIO</div>
+<h1><span data-t="নির্মাণের হিসাব|Construction costs,"></span><br><em data-t="এক জায়গায়।|clearly calculated."></em></h1>
+<p data-t="মাপ থেকে উপকরণের পরিমাণ, খরচ আর পুরো প্রকল্পের বাজেট।|Turn dimensions into material quantities, costs and an itemised budget."></p>
+<div class="ctas"><button data-jump="calc"><span data-t="হিসাব শুরু করুন|Start estimating"></span> <span aria-hidden="true">↗</span></button><button data-jump="0"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M2 7 12 2l10 5v11l-10 5-10-5ZM2 7l10 5 10-5M12 12v11"/></svg><span data-t="৩ডি মডেল|3D model"></span></button></div></div>
+</div>
+<div id="cqmenu"></div><div id="studio" hidden></div>
+<div id="calcTop"><div><small class="overline">01 &nbsp; / &nbsp; ESTIMATE</small><h2 data-t="নির্মাণ ক্যালকুলেটর|Construction calculators"></h2></div><button data-jump="book"><span data-t="আমার বাজেট|My BOQ"></span> ↗</button></div>
 <dialog id="panel" aria-labelledby="fbtitle">
 <div class="row"><h2 id="fbtitle" data-t="আপনার মতামত|Your feedback"></h2><button id="dismiss" aria-label="Close">✕</button></div>
 <div id="privatefb" hidden><p data-t="Google Form-এ পাঠানো উত্তর এই সাইটে প্রকাশ করা হবে না।|Google Form responses will not be posted on this site."></p><a id="goform" target="_blank" rel="noopener noreferrer" data-t="আলাদা ট্যাবে ফর্ম খুলুন ↗|Open form in a new tab ↗"></a><div id="embed"></div></div>
@@ -251,6 +342,7 @@ form,article{min-width:0;box-shadow:0 6px 24px #112b560a}body:not(.dark) :is(for
 <p data-t="PDF পেতে Print থেকে Save as PDF বেছে নিন। ইতিহাসে শুধু এই বাজেট ও যোগ করা কাজগুলো থাকবে।|Choose Save as PDF in Print. History saves the budget and added items only."></p>
 </article>
 <article id="archive" hidden><h2 data-t="সংরক্ষিত বাজেট|Saved budgets"></h2><p data-t="শুধু এই ব্রাউজারে থাকে। ব্রাউজারের ডেটা মুছলে হারাবে। কপি রাখতে Excel ডাউনলোড করুন।|Stored in this browser only. Clearing site data removes history. Download Excel for a copy."></p><div id="historylist"></div></article>
+<div id="talk"><small data-t="কেমন লাগল CivilQuant?|How was CivilQuant?"></small><button id="feedback" data-t="☆ মতামত দিন|☆ Feedback"></button></div>
 <div id="paper"></div>
 <div class="resources">
 <a href="https://github.com/5tanvir5/CivilQuant#readme" target="_blank" rel="noopener" data-t="ব্যবহারবিধি|User guide"></a>
@@ -260,7 +352,7 @@ form,article{min-width:0;box-shadow:0 6px 24px #112b560a}body:not(.dark) :is(for
 <footer data-t="CivilQuant v1.2.0 + Studio · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। শ্রম ও পরিবহন আলাদাভাবে যোগ করুন। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v1.2.0 + Studio · Preliminary estimate. Slab excludes beams, openings and steel. Add labour and transport separately. Does not determine structural design or strength."></footer>
 <div class="credit"><span data-t="তৈরি ও রক্ষণাবেক্ষণে|Created &amp; maintained by"></span> <strong>Tanvir Ahmed Shrabon</strong><br>
 <a href="https://github.com/5tanvir5" target="_blank" rel="noopener">GitHub @5tanvir5</a> · © 2026 CivilQuant · <a href="https://github.com/5tanvir5/CivilQuant/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
-</main><script>
+<div id="dock" role="navigation" aria-label="Quick links"><button data-jump="home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/></svg><span data-t="হোম|Home"></span></button><button data-jump="calc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20H5ZM9 7h6M9 12h1M14 12h1M9 17h1M14 17h1"/></svg><span data-t="হিসাব|Estimate"></span></button><button data-jump="book"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5ZM9 10h6M9 14h6M9 18h4"/></svg><span data-t="বাজেট|BOQ"></span></button><button data-jump="1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v10H3zM14 3h7v6h-7zM3 17h7v4H3zM14 13h7v8h-7z"/></svg><span data-t="প্রজেক্ট|Projects"></span></button><button data-jump="4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.2"/></svg><span data-t="সহায়তা|Help"></span></button></div></main><script>
 const quote=[];const $=id=>document.getElementById(id);
 let en=false,metric=false;
 const t=s=>s.split('|')[+en],num=(n,d=3)=>n.toLocaleString(en?'en-US':'bn-BD',{maximumFractionDigits:d}),money=x=>'৳'+num(x,2);
@@ -771,10 +863,11 @@ const config={client:"",api:""},repo="https://github.com/5tanvir5/CivilQuant",bo
 let page=-1,token="",series=[8,6,3,2,20000,6,4,8,300],angle=-32
 const titles=["৩ডি মডেল ও খরচ|3D model & cost","ড্যাশবোর্ড|Dashboard","গবেষণা ও ব্লগ|Research & blog","এআই সহকারী|AI assistant","সহায়তা ও শর্ত|Help & terms","ইঞ্জিনিয়ারিং টুলস|Engineering tools"]
 const btn=(id,s)=>`<button id="${id}">${t(s)}</button>`,link=(url,s)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${t(s)}</a>`
+const menuIcons=["<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 7 12 2l10 5v11l-10 4-10-4ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5\"/></svg>", "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3h7v10H3zM14 3h7v6h-7zM3 17h7v4H3zM14 13h7v8h-7z\"/></svg>", "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v15\"/></svg>", "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 3Q10 12 2 12q8 0 8 9 0-9 8-9-8 0-8-9ZM19 2v6M16 5h6M19 17v5M16.5 19.5h5\"/></svg>", "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.2\"/></svg>", "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20 20 3v17ZM10 20v-3M15 20v-3M3 4l4-1 3 3-4 4-3-3Z\"/></svg>"];
 function show(i){
 if(i!==4&&routes.includes(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search)
-page=i;box.hidden=i<0;menu.innerHTML=titles.map((s,j)=>`<button aria-pressed="${i===j}">${t(s)}</button>`).join("")
-Array.from(menu.children).forEach((b,j)=>b.onclick=()=>show(i===j?-1:j))
+page=i;box.hidden=i<0;menu.innerHTML=titles.map((s,j)=>`<button aria-pressed="${i===j}">${menuIcons[j]}<span>${t(s)}</span></button>`).join("")
+Array.from(menu.children).forEach((b,j)=>b.onclick=()=>{show(i===j?-1:j);if(page>=0)box.scrollIntoView({block:"start"})})
 box.replaceChildren();box.oninput=null
 if(i>=0)[lab,dash,library,assistant,()=>info(Math.max(0,routes.indexOf(location.hash.slice(1)))),machines][i]()
 if(i===1)timeline()
@@ -972,7 +1065,7 @@ logResult(t(tasks()[mode]),out.innerText)
 for(const id of ["form","wall","steelform","finishform"])$(id).addEventListener("submit",e=>{if(!e.target.querySelector('[aria-invalid="true"]'))recordEstimate()})
 const guides=[
 ["ডেভেলপার পরিচিতি|About developer","Tanvir Ahmed Shrabon · CivilQuant নির্মাণসামগ্রী, পরিমাণ ও ব্যয়ের হিসাব সহজ করে।|Tanvir Ahmed Shrabon develops CivilQuant for bilingual quantity takeoff and budgeting."],
-["গোপনীয়তা|Privacy","বাজেট, পছন্দ ও সাম্প্রতিক ৬০টি হিসাব এই ব্রাউজারে থাকে। একই ব্রাউজারের অন্য ব্যবহারকারী দেখতে পারেন। ব্রাউজারের সাইট ডেটা মুছলে এগুলো মুছবে। শেয়ার করলে নির্বাচিত অ্যাপ ডেটা পায়। GoatCounter ভিজিট গণনা করে। GitHub পরিসংখ্যান দেয়। মতামত Google Forms বা GitHub-এ যায়। Google লগইন শুধু অনুমোদিত প্রাপ্তবয়স্কদের AI অ্যাক্সেসের জন্য। প্রশ্ন ও ফাইল সার্ভার হয়ে Google Gemini-তে যায়। ব্যক্তিগত তথ্য দেবেন না।|Budgets, stars and up to 60 calculations stay in this browser, visible to other users of it. Clear site data to erase them. Sharing sends data to your chosen app. GoatCounter counts page visits. GitHub supplies stats. Google Forms and GitHub receive feedback you submit. Google sign-in is for approved adult AI access. Submitted AI questions and files go through the server to Google Gemini. Avoid sensitive information."],
+["গোপনীয়তা|Privacy","বাজেট, পছন্দ ও সাম্প্রতিক ৬০টি হিসাব এই ব্রাউজারে থাকে। একই ব্রাউজারের অন্য ব্যবহারকারী দেখতে পারেন। ব্রাউজারের সাইট ডেটা মুছলে এগুলো মুছবে। শেয়ার করলে নির্বাচিত অ্যাপ ডেটা পায়। Google Fonts থেকে ফন্ট লোড হয়। GoatCounter ভিজিট গণনা করে। GitHub পরিসংখ্যান দেয়। মতামত Google Forms বা GitHub-এ যায়। Google লগইন শুধু অনুমোদিত প্রাপ্তবয়স্কদের AI অ্যাক্সেসের জন্য। প্রশ্ন ও ফাইল সার্ভার হয়ে Google Gemini-তে যায়। ব্যক্তিগত তথ্য দেবেন না।|Budgets, stars and up to 60 calculations stay in this browser, visible to other users of it. Clear site data to erase them. Sharing sends data to your chosen app. Fonts load from Google Fonts. GoatCounter counts page visits. GitHub supplies stats. Google Forms and GitHub receive feedback you submit. Google sign-in is for approved adult AI access. Submitted AI questions and files go through the server to Google Gemini. Avoid sensitive information."],
 ["ব্যবহারের শর্ত|Terms & conditions","শিক্ষা ও প্রাথমিক হিসাবের জন্য ব্যবহার করুন। দর, মাপ ও ফল স্বাধীনভাবে যাচাই করুন। কেবল অনুমোদিত ফাইল দিন। অন্য ব্যবহারকারীর তথ্য প্রকাশ করবেন না।|Use for learning and preliminary estimates. Verify prices, measurements and results. Submit authorised files only. Respect others’ privacy."],
 ["প্রকৌশল সতর্কতা|Engineering disclaimer","মডেলগুলো সরলীকৃত। নকশা, শক্তি বা বিধিমালা যাচাই করে না। নির্মাণের আগে যোগ্য প্রকৌশলীর পর্যালোচনা প্রয়োজন।|Simplified models do not certify structural capacity, designs or code compliance. Obtain qualified engineering review before construction."],
 ["প্রশ্ন ও উত্তর|FAQ","বাজেটে কাজ যোগ করে দর দিন। PDF চাপলে প্রিন্ট উইন্ডো থেকে Save as PDF বাছুন। একই কাজের জন্য ক্ষেত্রফলভিত্তিক খরচ ও আলাদা উপকরণের খরচ দুবার যোগ করবেন না।|Add items to BOQ and enter rates. Use PDF then Save as PDF in the print window. Avoid counting both a floor-area allowance and its underlying item costs."],
@@ -997,7 +1090,7 @@ const data=[...tasks().map((s,i)=>[s,(i<6||i>=8)?1:2,()=>{show(-1);openTab(i)}])
 function refresh(){
 const q=$("searchall").value.toLowerCase().trim(),k=$("filterall").selectedIndex,p=$("hits");p.replaceChildren()
 if(!q&&!k)return
-data.filter(([s,g])=>(!k||k===g)&&q.split(/\s+/).every(x=>s.toLowerCase().includes(x))).forEach(([s,g,fn])=>{let b=document.createElement("button");b.textContent=t(s);b.onclick=()=>{p.replaceChildren();$("searchall").value="";$("filterall").selectedIndex=0;fn();if(page>=0)box.scrollIntoView()};p.append(b)})
+data.filter(([s,g])=>(!k||k===g)&&q.split(/\s+/).every(x=>s.toLowerCase().includes(x))).forEach(([s,g,fn])=>{let b=document.createElement("button");b.textContent=t(s);b.onclick=()=>{toggleFinder(false);p.replaceChildren();$("searchall").value="";$("filterall").selectedIndex=0;fn();if(page>=0)box.scrollIntoView()};p.append(b)})
 if(!p.children.length)p.textContent=t("কিছু পাওয়া যায়নি|No matches")
 }
 $("searchall").oninput=refresh;$("filterall").onchange=refresh
@@ -1011,6 +1104,21 @@ fetch("https://api.github.com/repos/5tanvir5/CivilQuant/contributors").then(r=>r
 
 
 for(const id of ['rcc','bbs'])$(id+'Form').addEventListener('submit',()=>{const e=$(id+'Result');if(e.querySelector('h2'))logResult(id.toUpperCase(),e.innerText)})
+function toggleFinder(state){
+ $('finder').hidden=!state;$('magnify').setAttribute('aria-expanded',String(state))
+ if(state)$('searchall').focus()
+}
+$('magnify').onclick=()=>toggleFinder($('finder').hidden)
+$('finder').addEventListener('keydown',e=>{if(e.key==='Escape'){toggleFinder(false);$('magnify').focus()}})
+if(document.querySelectorAll)document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
+ const id=b.dataset.jump
+ toggleFinder(false)
+ document.querySelectorAll('#dock button').forEach(a=>a.setAttribute('aria-current',String(a.dataset.jump===id)))
+ if(id==='home'){show(-1);window.scrollTo(0,0)}
+ else if(id==='calc'){show(-1);if(mode===6||mode===7)tabs[0].click();$('calcTop').scrollIntoView()}
+ else if(id==='book'){show(-1);tabs[6].click();$('book').scrollIntoView()}
+ else{show(Number(id));box.scrollIntoView()}
+})
 searchMenu();checkRoute()
 tabs.forEach(b=>b.addEventListener('click',()=>show(-1)))
 })();</script></body></html>
