@@ -121,15 +121,44 @@ form,article{min-width:0;box-shadow:0 6px 24px #112b560a}body:not(.dark) :is(for
 @media(max-width:760px){#tools{gap:5px}#tools button{font-size:clamp(11px,3vw,14px);padding:8px 0;min-height:62px;letter-spacing:-.2px}#tools svg{width:22px;height:22px}.hero h1{max-width:66%}.hero svg{right:-2%}main{padding:0 12px 28px}input,select{font-size:16px}.fields{gap:10px}.grid{gap:12px;margin-top:12px}header b{font-size:20px}header button{padding:6px 9px}#tools{margin:10px 0}}
 @media(prefers-reduced-motion:no-preference){button{transition:background-color .16s,transform .16s,box-shadow .16s}button:active{transform:scale(.98)}@media(hover:hover){#tools button:hover{transform:translateY(-2px);box-shadow:0 4px 10px #24458018}}}
 }@media print{#mathbox{display:none}}
+#cqmenu{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}#cqmenu button{flex:auto;font-size:14px;padding:8px;border-radius:9px}#cqmenu button[aria-pressed=true],#cqadd{background:#00685f;color:white}#studio{padding:18px;border:1px solid #809eaa60;border-radius:18px;margin:0 0 18px;background:#ffffff78;overflow-wrap:anywhere;animation:enter .3s ease}body.dark #studio{background:#142d39}#studio a{color:#00695c}.dark #studio a{color:#82e8ce}#studio button{margin:6px 6px 6px 0}#studio input[type=checkbox]{width:20px;height:20px;vertical-align:middle}#studio textarea{width:100%;min-height:100px}.cqgrid,.cqinputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cqscene{height:245px;position:relative;perspective:650px;background:linear-gradient(90deg,#9ddfff12 1px,transparent 1px),linear-gradient(#9ddfff12 1px,transparent 1px),#103646;background-size:22px 22px;border-radius:14px;overflow:hidden}#cqmodel{position:absolute;top:50%;left:50%;transform-style:preserve-3d}#cqmodel i{position:absolute;background:repeating-linear-gradient(90deg,#146670 0 3px,#4eb9b1 3px 15px);border:1px solid #ddfffa;border-bottom:3px solid #d7f8ee;backface-visibility:hidden}#cqmodel i:nth-child(even){filter:brightness(.73)}.cqcard{padding:12px 0;border-bottom:1px solid #879ba760}.cqcard label{display:inline-block}@media(max-width:690px){.cqgrid{grid-template-columns:1fr}#studio{padding:10px}}@keyframes enter{from{opacity:0;transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){#studio{animation:none}}@media print{#studio,#cqmenu{display:none!important}}
+#progressbar{height:3px;position:fixed;top:0;left:0;z-index:20;background:#19d5a6;animation:loadcq .9s both;pointer-events:none}
+@keyframes loadcq{from{width:0}85%{width:100%;opacity:1}to{opacity:0;width:100%}}
+.hero{background:radial-gradient(circle at 85% 100%,#10666a,transparent 58%),#0b293d;padding:30px 24px}
+.hero svg{animation:risecq .85s ease-out both}
+@keyframes risecq{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.cqsearch{display:grid;grid-template-columns:minmax(0,1fr) minmax(96px,24%);gap:10px;margin:16px 0 10px}
+.cqsearch select,.cqsearch input,#studio select,#studio input{min-width:0;max-width:100%}
+.cqchips{display:flex;gap:6px;flex-wrap:wrap}
+.cqchips a,.cqchips button{border-radius:20px;padding:7px 12px;border:1px solid #81979b66;text-decoration:none;font-size:14px}
+#studio .cqchips button{margin:0}
+#studio .cqchips [aria-current=page],#studio .cqchips [aria-pressed=true]{background:#02665c;color:white}
+#hits:not(:empty){padding-bottom:12px}
+#cqcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:14px 0}
+#studio .cqcard{padding:16px;border:1px solid #81979b66;border-radius:15px;transition:transform .2s,border-color .2s}
+#studio .cqcard:hover,#studio .cqcard:focus-within{transform:translateY(-3px);border-color:#08ac90}
+.cqmetric{padding:12px 0;border-bottom:1px solid #81979b50;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+#studio h2{margin:18px 0 12px}
+#studio input[type=range]{padding:0;accent-color:#008374;width:100%}
+#studio button[hidden],#studio[hidden]{display:none!important}
+#studio details{padding:12px 0}
+#studio .cqgrid>*{min-width:0}
+#studio li{margin:10px 0}
+#studio textarea{padding:14px;background:transparent;color:inherit;font:inherit;border-radius:12px}
+#studio select{width:100%}
+#studio #cqmenu button{white-space:normal}
+#paper svg{max-height:250px}
+@media print{#paper svg{display:block!important}}
+@media(prefers-reduced-motion:reduce){#progressbar,.hero svg{animation:none!important}.cqcard{transition:none!important}}
 </style></head><body><main>
-<header><b>Civil<em>Quant</em></b><div style="display:flex;gap:6px"><button id="theme" aria-label="Dark mode">☾</button><button id="lang">English</button></div></header>
-<div class="hero"><small>CIVILQUANT   /   V1.2.0</small><h1 data-t="নির্মাণের হিসাব|Construction estimates"></h1><p data-t="উপকরণ, পরিমাণ ও বাজেট একসাথে|Materials, quantities & budget in one place"></p>
+<header><b>Civil<em>Quant</em></b><div style="display:flex;gap:6px"><button id="theme" aria-label="Dark mode">☾</button><button id="lang">English</button></div></header><div id="progressbar"></div>
+<div class="hero"><small>CIVILQUANT   /   V1.2.0 + STUDIO</small><h1 data-t="নির্মাণের হিসাব|Construction estimates"></h1><p data-t="উপকরণ, পরিমাণ ও বাজেট একসাথে|Materials, quantities & budget in one place"></p>
 <svg viewBox="0 0 230 144" aria-hidden="true"><defs><pattern id="g" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" fill="none" stroke="#8de2de" stroke-width=".5"/></pattern></defs>
 <g transform="matrix(1 -.38 .85 .48 -30 60)"><rect x="-40" y="-100" width="350" height="400" fill="url(#g)" opacity=".25"/></g>
 <g stroke="#90ffe3" stroke-linejoin="round"><path d="M23 78L85 113L202 69V47L85 91L23 56Z" fill="#18468d"/><path d="M23 78L85 113V91L23 56Z" fill="#268db9"/>
 <path d="M23 56L140 12L202 47L85 91Z" fill="#2ad0ca"/><path d="M23 56L140 12L202 47L85 91Z" fill="url(#g)" transform="translate(0 0)"/>
 <path d="M93 125L210 81M92 120L94 130M209 76L211 86M15 87L77 122M12 90L18 84M74 125L80 119" fill="none"/></g></svg></div>
-<div id="talk"><small data-t="কেমন লাগল CivilQuant?|How was CivilQuant?"></small><button id="feedback" data-t="☆ মতামত দিন|☆ Feedback"></button></div>
+<div id="finder"></div><div id="cqmenu"></div><div id="studio" hidden></div><div id="talk"><small data-t="কেমন লাগল CivilQuant?|How was CivilQuant?"></small><button id="feedback" data-t="☆ মতামত দিন|☆ Feedback"></button></div>
 <dialog id="panel" aria-labelledby="fbtitle">
 <div class="row"><h2 id="fbtitle" data-t="আপনার মতামত|Your feedback"></h2><button id="dismiss" aria-label="Close">✕</button></div>
 <div id="privatefb" hidden><p data-t="Google Form-এ পাঠানো উত্তর এই সাইটে প্রকাশ করা হবে না।|Google Form responses will not be posted on this site."></p><a id="goform" target="_blank" rel="noopener noreferrer" data-t="আলাদা ট্যাবে ফর্ম খুলুন ↗|Open form in a new tab ↗"></a><div id="embed"></div></div>
@@ -228,7 +257,7 @@ form,article{min-width:0;box-shadow:0 6px 24px #112b560a}body:not(.dark) :is(for
 <a href="https://github.com/5tanvir5/CivilQuant/issues/new" target="_blank" rel="noopener" data-t="সমস্যা জানান (পাবলিক)|Report a public issue"></a>
 <a href="https://github.com/5tanvir5/CivilQuant/releases" target="_blank" rel="noopener" data-t="আপডেট|Releases"></a>
 </div>
-<footer data-t="CivilQuant v1.2.0 · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। শ্রম ও পরিবহন আলাদাভাবে যোগ করুন। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v1.2.0 · Preliminary estimate. Slab excludes beams, openings and steel. Add labour and transport separately. Does not determine structural design or strength."></footer>
+<footer data-t="CivilQuant v1.2.0 + Studio · প্রাথমিক হিসাব। কংক্রিটের হিসাবে বীম, ফাঁকা অংশ ও রড বাদ। শ্রম ও পরিবহন আলাদাভাবে যোগ করুন। এটি কাঠামোগত নকশা বা শক্তির নিশ্চয়তা দেয় না।|CivilQuant v1.2.0 + Studio · Preliminary estimate. Slab excludes beams, openings and steel. Add labour and transport separately. Does not determine structural design or strength."></footer>
 <div class="credit"><span data-t="তৈরি ও রক্ষণাবেক্ষণে|Created &amp; maintained by"></span> <strong>Tanvir Ahmed Shrabon</strong><br>
 <a href="https://github.com/5tanvir5" target="_blank" rel="noopener">GitHub @5tanvir5</a> · © 2026 CivilQuant · <a href="https://github.com/5tanvir5/CivilQuant/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
 </main><script>
@@ -612,7 +641,7 @@ function historyList(){
  }catch{el.textContent=t('স্টোরেজ পাওয়া যায়নি।|Storage unavailable.')}
 }
 function report(){
- return [['CivilQuant v1.2.0',projectName()], [new Date().toLocaleDateString('en-GB'),'BOQ · BDT'],...totals(),[t('প্রাথমিক হিসাব|Preliminary estimate')]];
+ return [['CivilQuant v1.2.0 + Studio',projectName()], [new Date().toLocaleDateString('en-GB'),'BOQ · BDT'],...totals(),[t('প্রাথমিক হিসাব|Preliminary estimate')]];
 }
 $('pdf').onclick=()=>{
  const data=report();$('paper').innerHTML='<h2>CivilQuant · '+clean(projectName())+'</h2><p>'+data[1].join(' · ')+'</p><table>'+data.slice(2).map(r=>'<tr>'+r.map(x=>'<td>'+clean(typeof x==='number'?num(x,6):x)+'</td>').join('')+'</tr>').join('')+'</table>';window.print();
@@ -725,7 +754,7 @@ $('dismiss').onclick=()=>$('panel').close();
 function draftFeedback(){
  const msg=$('messagefb').value.trim();
  if(!msg){$('statusfb').textContent=t('মতামত লিখুন।|Enter feedback first.');$('messagefb').focus();return}
- const title='['+$('kind').value+'] '+$('area').value+' · CivilQuant v1.2.0';
+ const title='['+$('kind').value+'] '+$('area').value+' · CivilQuant v1.2.0 + Studio';
  return {title,body:title+'\n'+(rating?'Rating: '+rating+'/5\n':'')+'\n'+msg};
 }
 $('githubfb').onclick=()=>{
@@ -737,4 +766,251 @@ $('copyfb').onclick=async()=>{
  try{await navigator.clipboard.writeText(d.body);$('statusfb').textContent=t('কপি হয়েছে। এখন নির্মাতাকে পাঠান।|Copied. Share it with the developer.')}
  catch{$('manual').hidden=false;$('manual').value=d.body;$('manual').select();$('statusfb').textContent=t('নিচের লেখাটি কপি করুন।|Copy the text below.')}
 };
-</script></body></html>
+</script><script>(()=>{
+const config={client:"",api:""},repo="https://github.com/5tanvir5/CivilQuant",box=$("studio"),menu=$("cqmenu")
+let page=-1,token="",series=[8,6,3,2,20000,6,4,8,300],angle=-32
+const titles=["৩ডি মডেল ও খরচ|3D model & cost","ড্যাশবোর্ড|Dashboard","গবেষণা ও ব্লগ|Research & blog","এআই সহকারী|AI assistant","সহায়তা ও শর্ত|Help & terms","ইঞ্জিনিয়ারিং টুলস|Engineering tools"]
+const btn=(id,s)=>`<button id="${id}">${t(s)}</button>`,link=(url,s)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${t(s)}</a>`
+function show(i){
+if(i!==4&&routes.includes(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search)
+page=i;box.hidden=i<0;menu.innerHTML=titles.map((s,j)=>`<button aria-pressed="${i===j}">${t(s)}</button>`).join("")
+Array.from(menu.children).forEach((b,j)=>b.onclick=()=>show(i===j?-1:j))
+box.replaceChildren();box.oninput=null
+if(i>=0)[lab,dash,library,assistant,()=>info(Math.max(0,routes.indexOf(location.hash.slice(1)))),machines][i]()
+if(i===1)timeline()
+if(i===2)papers()
+}
+$("lang").addEventListener("click",()=>{searchMenu();show(page)})
+function lab(){
+const specs=["দৈর্ঘ্য|Length","প্রস্থ|Width","তলার উচ্চতা|Storey height","তলা|Floors","প্রতি মি² দর|Rate per m²","বিমের স্প্যান|Beam span","সমবণ্টিত ভার|Uniform load","কলামের সংখ্যা|Columns","কলামের বাহু|Column side"]
+box.innerHTML=`<div class="cqgrid"><div><div class="cqscene"><div id="cqmodel"></div></div><label>${t("মডেল ঘোরান|Rotate model")}<input id="cqrot" type="range" min="-180" max="180" value="${angle}"></label><div id="cqout"></div></div><div><div class="cqinputs">${specs.map((s,j)=>`<label>${t(s)} ${["m","m","m","","৳","m","kN/m","","mm"][j]}<input type="number" min="0" step="any" id="cq${j}" value="${series[j]}"></label>`).join("")}</div>${btn("cqadd","বাজেটে খরচ যোগ করুন|Add area cost to BOQ")}</div></div><p>${t("শিক্ষামূলক উদাহরণ। বর্গাকার কলাম, দুই প্রান্তে সরল সাপোর্ট ও পুরো স্প্যানে সমবণ্টিত ভার ধরা হয়েছে। নির্মাণের আগে প্রকৌশলীর যাচাই প্রয়োজন।|Educational example with square columns and a simply supported beam under full uniform load. Have an engineer verify before construction.")}</p><label>${t("মিটার থেকে ফুট|Metres to feet")}<input type="number" id="cqmet" value="1"></label><output id="cqfeet"></output>`
+function draw(){
+series=series.map((_,j)=>$("cq"+j).valueAsNumber)
+let [l,w,h,n,r,s,q,k,d]=series
+angle=+$("cqrot").value
+const ok=series.every(x=>x>0&&x<=1e6)&&Number.isInteger(n)&&n<=60&&Number.isInteger(k)&&l*w*n*r<9e13
+$("cqadd").disabled=!ok
+if(!ok){$("cqmodel").replaceChildren();$("cqout").textContent=t("ধনাত্মক মান দিন। তলা ১–৬০ ও কলাম পূর্ণসংখ্যা দিন।|Use positive values, 1–60 floors and whole columns. Check size limits.");return}
+const scale=154/Math.max(l,w,h*n),a=l*scale,b=w*scale,c=h*scale
+$("cqmodel").style.transform=`rotateX(-22deg) rotateY(${angle}deg)`
+$("cqmodel").innerHTML=Array.from({length:n},(_,j)=>[0,90,180,270].map((y,m)=>`<i style="width:${m%2?b:a}px;height:${c}px;transform:translate(-50%,-50%) translateY(${(j-(n-1)/2)*c}px) rotateY(${y}deg) translateZ(${(m%2?a:b)/2}px)"></i>`).join("")).join("")+`<i style="width:${a}px;height:${b}px;transform:translate(-50%,-50%) translateY(${-n*c/2}px) rotateX(90deg);background:#9be5d7"></i>`
+$("cqout").innerHTML=`<h2>${num(l*w*n)} m² · ${money(l*w*n*r)}</h2>${t("কলামের মোট আয়তন|Column volume")} ${num(k*(d/1000)**2*h*n)} m³<br>${t("প্রতি সাপোর্টে প্রতিক্রিয়া|Reaction per support")} ${num(q*s/2)} kN<br>${t("সর্বোচ্চ মোমেন্ট|Peak moment")} ${num(q*s*s/8)} kN·m<svg viewBox="0 0 300 82" style="display:block;width:100%" role="img" aria-label="M(x) = wx(L−x)/2"><path d="M8 70H292" stroke="currentColor"/><path d="M8 70 Q150 -50 292 70Z" fill="#14ba9933" stroke="#12aa91" stroke-width="2"/><text text-anchor="middle" x="150" y="52" fill="currentColor">${num(q*s*s/8)} kN·m</text></svg>`
+$("cqadd").onclick=()=>{show(-1);addGroup("ভবন|Building",[["ফ্লোরের খরচ|Floor area cost",l*w*n,"m²",r,`${l} × ${w} × ${n}`]])}
+}
+box.oninput=e=>{if(e.target.id!=="cqmet")draw()}
+$("cqmet").oninput=()=>$("cqfeet").textContent=$("cqmet").value?num(+$("cqmet").value/.3048,5)+" ft":""
+$("cqmet").oninput();draw()
+}
+const digits=s=>Number(String(s).replace(/[০-৯]/g,c=>c.charCodeAt(0)-2534))
+const subtotal=v=>v.groups.reduce((a,g)=>a+g.lines.reduce((z,l)=>z+(String(l.rate).trim()?round2(l.q*digits(l.rate)):NaN),0),0)
+function cost(v){const basic=round2(subtotal(v))+v.extra.slice(0,3).reduce((a,b)=>a+round2(digits(b)),0);return round2(basic+round2(basic*digits(v.extra[3])/100))}
+function dash(){
+let all=[],f=[],ids=[]
+try{all=stored();f=JSON.parse(localStorage.getItem("cq-stars")||"[]")}catch{}
+box.innerHTML=`<h2>${t("এই ব্রাউজারে সংরক্ষিত বাজেট|Budgets on this browser")} · ${num(all.length)}</h2><div class="cqinputs"><input id="cqfind" type="search" placeholder="${t("নাম খুঁজুন|Search names")}"><select id="cqfilter"><option>${t("সব|All")}</option><option>★ ${t("পছন্দের|Favourites")}</option></select></div><div id="cqcards"></div><div id="cqdiff"></div>`
+function list(){
+$("cqcards").replaceChildren()
+all.forEach((v,j)=>{
+const star=f.includes(v.date)
+if(!v.name.toLowerCase().includes($("cqfind").value.toLowerCase())||($("cqfilter").selectedIndex&&!star))return
+const card=document.createElement("div")
+card.className="cqcard"
+card.innerHTML=`<strong>${clean(v.name)}</strong> · ${new Date(v.date).toLocaleDateString()} · ${num(v.groups.length)} ${t("কাজ|groups")}<br><b>${Number.isFinite(cost(v))?money(cost(v)):t("দর বাকি|Rates missing")}</b><br><button aria-label="Favourite">${star?"★":"☆"}</button>${btn("op"+j,"খুলুন|Open")}${btn("sh"+j,"শেয়ার|Share")}<label><input type="checkbox" ${ids.includes(j)?"checked":""}> ${t("তুলনা|Compare")}</label>`
+card.querySelector("button").onclick=()=>{f=star?f.filter(x=>x!==v.date):f.concat(v.date);localStorage.setItem("cq-stars",JSON.stringify(f));list()}
+$("cqcards").append(card)
+$("op"+j).onclick=()=>{if(!dirty||confirm(t("বর্তমান পরিবর্তন বাদ দেবেন?|Discard unsaved changes?"))){show(-1);loadBudget(v)}}
+$("sh"+j).onclick=async()=>{const text=[v.name,Number.isFinite(cost(v))?money(cost(v)):t("দর বাকি|Rates missing"),...v.groups.flatMap(g=>g.lines.map(l=>`${t(g.name)} · ${t(l.title)} ${num(l.q)} ${l.u} @ ৳${l.rate||"—"}`))].join("\n");try{if(navigator.share)await navigator.share({text});else await navigator.clipboard.writeText(text),$("sh"+j).textContent=t("কপি হয়েছে|Copied")}catch(e){if(e.name!=="AbortError")prompt("Copy",text)}}
+card.querySelector("input").onchange=e=>{ids=e.target.checked?[...ids,j].slice(-2):ids.filter(x=>x!==j);list()}
+})
+let [x,y]=ids.map(i=>cost(all[i]))
+$("cqdiff").textContent=ids.length!==2?t("দুটি বাজেট বাছুন।|Select two budgets."):!Number.isFinite(x+y)?t("দর অসম্পূর্ণ|Rates missing"):`${t("মোট খরচ|Total cost")} · ${all[ids[0]].name} ${money(x)} → ${all[ids[1]].name} ${money(y)} (Δ ${money(y-x)})`
+}
+$("cqfind").oninput=list;$("cqfilter").onchange=list;list()
+}
+
+
+function entries(rows){return rows.map(([a,b])=>`<details><summary>${t(a)}</summary><p>${t(b)}</p></details>`).join("")}
+function library(){
+box.innerHTML=`<h2>${t("গবেষণা ও ওপেন সোর্স|Research & open source")}</h2><p id="cqstats"></p>${link(repo,"সোর্স কোড|Source")} · ${link(repo+"/graphs/contributors","অবদানকারী|Contributors")} · ${link(repo+"/releases","সংস্করণ|Releases")} · ${link("https://scholar.google.com/scholar?q=construction+quantity+takeoff+BIM","গবেষণাপত্র খুঁজুন|Find papers on BIM takeoff")}
+<h3>${t("প্রযুক্তি ব্লগ|Technical notes")}</h3>${entries([
+["টাইলসের বাক্সের হিসাব|Why round up tile boxes?","১২ মি² মেঝেতে ৫% বাড়তি ধরে ০.৬ × ০.৬ মিটারের টাইলস লাগে ৩৫টি। প্রতি বাক্সে ৪টি হলে কিনতে হবে ৯ বাক্স। বাজেটে বাক্সের দর দিন।|12 m² with 5% added needs 35 tiles at 0.6 × 0.6 m. Four per box means buying nine boxes. Price the boxes in your BOQ."],
+["বিমের গ্রাফ পড়ুন|Reading the beam diagram","পুরো স্প্যানে একই ভার থাকলে সরল সাপোর্টের বিমে M(x) = wx(L−x)/2। স্প্যান দ্বিগুণ করলে একই w-তে সর্বোচ্চ মোমেন্ট চার গুণ হয়।|For uniform load on a simply supported beam, M(x) = wx(L−x)/2. Doubling span at constant load intensity quadruples peak moment."],
+["পরবর্তী কাজ|Roadmap","পরীক্ষার ডেটা বাড়ানো ও নতুন একক যোগ করা।|Expand regression datasets and supported units."]])}
+<h3>${t("নমুনা ডেটা ও কোড|Sample data & code")}</h3><div id="downloads"></div>`
+for(const [name,s] of Object.entries({"tiles.csv":"area_m2,extra_percent,side_m,per_box,boxes\n12,5,0.6,4,9\n16,0,1,1,16\n","tiles.py":"from math import ceil\ndef boxes(area,extra,side,count):\n    return ceil(round(area*(1+extra/100)/(side**2*count),10))\nassert boxes(12,5,.6,4)==9\n","boxes.m":"function n = boxes(area,extra,side,count)\n n = ceil(round(area*(1+extra/100)/(side^2*count),10));\nend\n"})){
+let a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(s);a.download=name;a.textContent=name;$("downloads").append(a,"   ")}
+const p=$("cqstats");p.textContent="GitHub …"
+fetch("https://api.github.com/repos/5tanvir5/CivilQuant").then(r=>r.ok?r.json():Promise.reject()).then(v=>p.textContent=`★ ${v.stargazers_count} · ${v.forks_count} forks · ${v.open_issues_count} open issues + PRs`).catch(()=>p.textContent=t("পরিসংখ্যান পাওয়া যায়নি।|GitHub statistics unavailable."))
+}
+function assistant(){
+box.innerHTML=`<h2>${t(titles[3])}</h2><p>${t("প্রশ্ন, ড্রয়িং, উপকরণের হিসাব, রিপোর্ট বা PDF বিশ্লেষণ।|Questions, drawing review, material estimates, reports or PDF analysis.")}</p>`
+box.insertAdjacentHTML("beforeend",`<div class="cqchips">${modes.map((s,j)=>`<button aria-pressed="${j===aiMode}">${t(s)}</button>`).join("")}</div><p>${t(["প্রকৌশল বিষয়ক প্রশ্ন লিখুন।|Ask an engineering question.","PNG, JPG বা PDF ড্রয়িং দিন।|Attach a PNG, JPG or PDF drawing.","প্রকল্পের বিবরণ দিন বা বর্তমান বাজেট নিন।|Describe the project or use the current BOQ.","মাপ, একক ও অপচয়ের হার দিন।|Provide dimensions, units and waste allowances.","PDF যুক্ত করে প্রশ্ন করুন।|Attach a PDF and ask a question."][aiMode])}</p>`)
+box.querySelectorAll(".cqchips button").forEach((b,j)=>b.onclick=()=>{aiMode=j;show(3)})
+if(!config.api||!config.client){box.append(t("Google লগইন ও এআই সার্ভার এখনো সংযুক্ত হয়নি।|Google login and AI server are not connected yet."));return}
+if(!token){
+let mount=document.createElement("div");box.append(mount)
+const start=()=>{google.accounts.id.initialize({client_id:config.client,callback:r=>{token=r.credential;show(3)}});google.accounts.id.renderButton(mount,{theme:"outline"})}
+if(window.google?.accounts)start();else{let s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=start;s.onerror=()=>mount.textContent="Google unavailable";document.head.append(s)}
+return}
+box.insertAdjacentHTML("beforeend",`${btn("cqlogout","লগআউট|Sign out")}<textarea id="cqq" maxlength="4000" placeholder="${t("প্রশ্ন লিখুন|Ask a question")}"></textarea><input id="cqfile" type="file" accept="application/pdf,image/png,image/jpeg"><p>${t("পাঠালে প্রশ্ন ও ফাইল Google Gemini-তে যাবে। ফ্রি সেবায় তথ্য উন্নয়নের কাজে ব্যবহৃত হতে পারে। ব্যক্তিগত তথ্য বা গোপন নকশা দেবেন না।|Submitting shares the question and attachment with Google Gemini. Free tier inputs may be used for product improvement. Do not submit personal data or confidential plans.")}</p>${btn("cqsend","পাঠান|Send")}<p id="cqanswer" style="white-space:pre-wrap"></p>`)
+if(aiMode===2||aiMode===3){
+$("cqq").insertAdjacentHTML("afterend",btn("useboq","বর্তমান বাজেট নিন|Insert current BOQ"))
+$("useboq").onclick=()=>{$("cqq").value=[t(modes[aiMode]),projectName(),...groups.flatMap(g=>g.lines.map(l=>[t(g.name),t(l.title),l.q,l.u,l.rate].join(" ")))].join("\n")}}
+$("cqlogout").onclick=()=>{token="";google.accounts.id.disableAutoSelect();show(3)}
+$("cqsend").onclick=async e=>{
+const file=$("cqfile").files[0],q=$("cqq").value.trim(),out=$("cqanswer"),b=e.target
+if(aiMode===1&&!file||aiMode===4&&file?.type!=="application/pdf"){out.textContent=t("সঠিক ফাইল দিন।|Attach the required file.");return}
+if(q.length>4000||!q||file?.size>2500000){out.textContent=t("প্রশ্ন দিন, ফাইল সর্বোচ্চ ২.৫ MB।|Enter a question. Maximum file size 2.5 MB.");return}
+b.disabled=true;out.textContent="…"
+try{const data=file?await new Promise((ok,no)=>{let f=new FileReader;f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(file)}):null
+const r=await fetch(config.api,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({q,data,kind:aiMode})})
+if(r.status===401){token="";show(3);return}
+if(!r.ok)throw Error();out.textContent=(await r.json()).answer
+if(!out.isConnected)return
+if(!$("aiprint"))out.insertAdjacentHTML("afterend",btn("aiprint","রিপোর্ট PDF|Report PDF"))
+$("aiprint").onclick=()=>{$("paper").innerHTML='<h2>CivilQuant · '+t(modes[aiMode])+'</h2><div style="white-space:pre-wrap">'+clean(out.textContent)+'</div>';window.print()}}catch{out.textContent=t("অনুরোধ ব্যর্থ। অ্যাক্সেস ও লগইন যাচাই করুন।|Request failed. Check access and sign in again.")}finally{b.disabled=false}}
+}
+
+const cards=[
+["ট্রায়াল মিক্স|Trial mix","পানি L/m³|Water L/m³","পানি/সিমেন্ট|Water/cement","বায়ু %|Air %","বালুর ভাগ %|Fine aggregate %","সিমেন্ট SG|Cement SG","বালু SG|Sand SG","পাথর SG|Coarse SG","আয়তন m³|Volume m³"],
+["বিম সিমুলেশন|Beam simulation","স্প্যান m|Span m","সমবণ্টিত ভার kN/m|Uniform load kN/m","প্রস্থ mm|Width mm","গভীরতা mm|Depth mm","স্থিতিস্থাপকতা GPa|Elastic modulus GPa"],
+["কলাম|Column","প্রস্থ mm|Width mm","গভীরতা mm|Depth mm","উচ্চতা m|Height m","কেন্দ্রীয় ভার kN|Axial load kN","সংখ্যা|Count"],
+["স্ল্যাবের ভার|Slab load","ক্ষেত্রফল m²|Area m²","পুরুত্ব mm|Thickness mm","একক ওজন kN/m³|Unit weight kN/m³","ফিনিশ kN/m²|Finishes kN/m²","চলমান ভার kN/m²|Live load kN/m²","ভারবাহী প্রস্থ m|Tributary width m"],
+["ইট ও মর্টার|Brick & mortar","নিট দেয়াল m²|Net wall m²","দেয়াল mm|Wall thickness mm","ইটের দৈর্ঘ্য mm|Brick length mm","প্রস্থ mm|Width mm","উচ্চতা mm|Height mm","জোড় mm|Joint mm","বালু : ১ সিমেন্ট|Sand per 1 cement","অতিরিক্ত %|Waste %"],
+["একক রূপান্তর|Unit converter","মান|Value"]
+]
+const cases=[[180,.5,2,40,3.15,2.65,2.7,1],[6,12,300,500,25],[300,400,3,500,4],[48,150,24,1,2,3],[10,125,240,115,70,10,5,5],[1]]
+const conversions=[["m","ft",1/.3048],["m²","ft²",1/.3048**2],["m³","ft³",1/.3048**3],["kg","lb",1/.45359237],["kN","N",1000],["MPa","kPa",1000],["m³","L",1000]]
+let conv=0,reverse=false,focusTool=0
+function compute(i,v){
+const [a,b,c,d,e,f,g,h]=v
+if(v.some(x=>!Number.isFinite(x)||x<0||x>1e7)||v.some((x,j)=>x===0&&![5].includes(i)&&!({0:[2],1:[1],2:[3],3:[3,4],4:[7]}[i]||[]).includes(j)))throw Error()
+let rows=[],lines=[],note="",chart=""
+function row(name,value,unit,add=false){
+if(!Number.isFinite(value)||value>1e14||value<0)throw Error()
+rows.push([name,value,unit]);if(add&&value>0)lines.push([name,value,unit,NaN])
+}
+if(i===0){
+const cement=a/b,aggregate=1-a/1000-c/100-cement/(1000*e)
+if(aggregate<=0||d>=100||b>1||c>=100)throw Error()
+row("সিমেন্ট|Cement",cement*h,"kg",true);row("পানি|Water",a*h,"L",true)
+row("বালু|Sand",aggregate*d/100*f*1000*h,"kg",true);row("পাথর|Coarse aggregate",aggregate*(1-d/100)*g*1000*h,"kg",true)
+note="পরম আয়তন পদ্ধতি। বালুর ভাগ মোট অ্যাগ্রিগেটের আয়তনের অংশ। SSD অবস্থা ধরা হয়েছে। আর্দ্রতা সংশোধন ও ল্যাব ট্রায়াল প্রয়োজন।|Absolute volumes, SSD aggregates. Fine share is by aggregate volume. Adjust moisture and verify strength in laboratory trials."
+}else if(i===1){
+const I=c*d**3/12,delta=5*b*(a*1000)**4/(384*e*1000*I)
+row("প্রতিক্রিয়া প্রতি প্রান্তে|Reaction per end",a*b/2,"kN");row("সর্বোচ্চ মোমেন্ট|Peak moment",b*a*a/8,"kN·m");row("মাঝখানের বিচ্যুতি|Midspan deflection",delta,"mm");row("আয়তন|Beam volume",a*c*d/1e6,"m³",true)
+const path=Array.from({length:61},(_,j)=>{const x=j/60;return `${10+5*j},${14+(b?60:0)*16/5*x*(1-2*x*x+x**3)}`}).join(" ")
+chart=`<svg viewBox="0 0 320 86" width="100%" aria-label="Deflection"><path d="M10 14H310" stroke="currentColor" stroke-dasharray="4 4"/><polyline points="${path}" stroke="#0cba97" fill="none" stroke-width="3"/></svg><input aria-label="Load kN/m" id="loadslide" type="range" min="0" max="100" step=".1" value="${Math.min(b,100)}">`
+note="সরল সাপোর্ট, সমবণ্টিত মোট ভার, ফাটলবিহীন আয়তাকার বিম। বিচ্যুতি বড় করে দেখানো।|Simply supported, full uniform load including self-weight as entered, gross rectangular section. Exaggerated deflection. Slider covers 0–100 kN/m."
+}else if(i===2){
+if(!Number.isInteger(e))throw Error()
+row("প্রতি কলামে গড় চাপ|Average stress per column",d*1000/(a*b),"MPa")
+row("মোট কংক্রিট|Total concrete",a*b*c*e/1e6,"m³",true)
+row("ফর্মওয়ার্ক|Side formwork",2*(a+b)*c*e/1000,"m²",true)
+note="ভার প্রতি কলামে। P/A কেবল গড় চাপ। বাকলিং, অভিকেন্দ্রিকতা বা ধারণক্ষমতা যাচাই করে না।|Enter load per column. P/A excludes buckling, eccentricity and capacity checks."
+}else if(i===3){
+const dead=b*c/1000+d
+row("স্থায়ী ভার|Dead load",dead,"kN/m²");row("মোট ভার|Total service load",a*(dead+e),"kN");row("বিমে ভার|Beam line load",(dead+e)*f,"kN/m");row("স্ল্যাব|Slab",a*b/1000,"m³",true)
+note="একমুখী ভার বণ্টনের উদাহরণ। লোড ফ্যাক্টর প্রয়োগ করা হয়নি।|One-way load distribution, unfactored service loads."
+}else if(i===4){
+if(h>100)throw Error()
+const volume=a*b/1000,bricks=volume*1e9/((c+f)*(d+f)*(e+f)),dry=(volume-bricks*c*d*e/1e9)*1.33*(1+h/100)
+row("ইট|Bricks",Math.ceil(bricks*(1+h/100)),"pcs",true);row("সিমেন্ট|Cement",Math.ceil(dry/(1+g)*1440/50),"50 kg",true);row("বালু|Sand",dry*g/(1+g),"m³",true)
+note="মডিউলার আয়তনের আনুমানিক হিসাব। শুকনা গুণক ১.৩৩, সিমেন্ট ১৪৪০ কেজি/মি³।|Modular volume approximation. Dry factor 1.33, bulk cement 1440 kg/m³."
+}else{
+const [u,w,k]=conversions[conv];row("ফল|Result",reverse?a/k:a*k,reverse?u:w);note="ইনপুট একক|Input unit";note=note.split("|").map(s=>s+" · "+(reverse?w:u)).join("|")
+}
+return {rows,lines,note,chart}
+}
+function machines(i=focusTool){
+focusTool=i
+box.innerHTML=`<div class="cqchips">${cards.map((v,k)=>`<button aria-pressed="${i===k}">${t(v[0])}</button>`).join("")}</div><h2>${t(cards[i][0])}</h2><div class="cqgrid"><div><div class="cqinputs">${cards[i].slice(1).map((name,j)=>`<label>${t(name)}<input type="number" step="any" id="param${j}" value="${cases[i][j]}"></label>`).join("")}</div>${i===5?`<select id="unitsel">${conversions.map(([u,w],j)=>`<option ${j===conv?"selected":""}>${reverse?w:u} → ${reverse?u:w}</option>`).join("")}</select>${btn("swap","উল্টান|Reverse")}`:""}</div><div><div id="machineout" aria-live="polite"></div>${btn("addline","বাজেটে যোগ করুন|Add to BOQ")}${btn("snap","ইতিহাসে রাখুন|Save calculation")}${btn("mprint","PDF / প্রিন্ট|PDF / Print")}</div></div>`
+box.querySelectorAll(".cqchips button").forEach((b,k)=>b.onclick=()=>machines(k))
+if(i===5){$("unitsel").onchange=e=>{conv=e.target.selectedIndex;refresh()};$("swap").onclick=()=>{reverse=!reverse;machines(i)}}
+function refresh(slide=false){
+const output=$("machineout")
+try{
+const v=cases[i].map((_,j)=>$("param"+j).valueAsNumber),{rows,lines,note,chart}=compute(i,v)
+cases[i]=v
+const body=rows.map(([s,z,u])=>`<div class="cqmetric">${t(s)} <strong>${num(z,6)} ${u}</strong></div>`).join("")+`<p>${t(note)}</p>`
+if(!slide)output.innerHTML=`<div id="values"></div>`+chart
+$("values").innerHTML=body
+if($("loadslide"))$("loadslide").oninput=e=>{$("param1").value=e.target.value;refresh(true);output.querySelector("polyline").setAttribute("points",compute(i,cases[i]).chart.match(/points="([^"]+)/)[1])}
+$("addline").hidden=!lines.length
+$("snap").disabled=$("mprint").disabled=false
+const label=t(cards[i][0]),input=cards[i].slice(1).map((s,j)=>t(s)+" "+num(v[j],6)).join(" · ")
+$("snap").onclick=()=>{logResult(label,input+"\n"+$("values").innerText);$("snap").textContent=t("রাখা হয়েছে|Saved")}
+$("addline").onclick=()=>{logResult(label,input+"\n"+$("values").innerText);show(-1);addGroup(cards[i][0],lines)}
+$("mprint").onclick=()=>{ $("paper").innerHTML=`<h2>CivilQuant · ${label}</h2><p>${input}</p>${body}${chart.split("<input")[0]}<p>${t("শিক্ষামূলক হিসাব। প্রকৌশলীর যাচাই প্রয়োজন।|Preliminary only. Engineer review required.")}</p>`;window.print()}
+}catch{output.textContent=t("মান যাচাই করুন। একক, অনুপাত ও ধনাত্মক মাপ দিন।|Check values, ratios and positive dimensions.");$("addline").hidden=true;$("snap").disabled=$("mprint").disabled=true}
+}
+box.querySelectorAll(".cqinputs input").forEach(x=>x.oninput=()=>{refresh();$("snap").textContent=t("ইতিহাসে রাখুন|Save calculation")});refresh()
+}
+
+
+const logsKey="cq-calculations-v2"
+function historyData(){try{return JSON.parse(localStorage.getItem(logsKey)||"[]")}catch{return []}}
+function logResult(title,body){try{localStorage.setItem(logsKey,JSON.stringify([{title,body,date:Date.now()},...historyData()].slice(0,60)))}catch{alert(t("ইতিহাস রাখা যায়নি|Unable to save history"))}}
+function timeline(){
+box.insertAdjacentHTML("beforeend",`<h3>${t("সাম্প্রতিক হিসাব|Calculation history")}</h3><div id="cqlog"></div>`)
+const log=$("cqlog")
+historyData().forEach((v,j)=>{
+let el=document.createElement("details")
+el.innerHTML=`<summary>${clean(v.title)} · ${new Date(v.date).toLocaleString()}</summary><p style="white-space:pre-wrap">${clean(v.body)}</p>${btn("copylog"+j,"কপি|Copy")}${btn("dellog"+j,"মুছুন|Delete")}`
+log.append(el)
+$("copylog"+j).onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(v.body);b.textContent=t("কপি হয়েছে|Copied")}catch{prompt("Copy",v.body)}}
+$("dellog"+j).onclick=()=>{let a=historyData();a.splice(j,1);localStorage.setItem(logsKey,JSON.stringify(a));show(1)}
+})
+if(!log.children.length)log.textContent=t("হিসাব করে এখানে দেখুন।|Run a calculation to see it here.")
+}
+function recordEstimate(){
+if(mode>5)return
+let out=$(["out","wallout","wallout","steelout","finresult","finresult"][mode])
+if(!out.innerText||out.closest("[hidden]"))return
+logResult(t(tasks()[mode]),out.innerText)
+}
+for(const id of ["form","wall","steelform","finishform"])$(id).addEventListener("submit",e=>{if(!e.target.querySelector('[aria-invalid="true"]'))recordEstimate()})
+const guides=[
+["ডেভেলপার পরিচিতি|About developer","Tanvir Ahmed Shrabon · CivilQuant নির্মাণসামগ্রী, পরিমাণ ও ব্যয়ের হিসাব সহজ করে।|Tanvir Ahmed Shrabon develops CivilQuant for bilingual quantity takeoff and budgeting."],
+["গোপনীয়তা|Privacy","বাজেট, পছন্দ ও সাম্প্রতিক ৬০টি হিসাব এই ব্রাউজারে থাকে। একই ব্রাউজারের অন্য ব্যবহারকারী দেখতে পারেন। ব্রাউজারের সাইট ডেটা মুছলে এগুলো মুছবে। শেয়ার করলে নির্বাচিত অ্যাপ ডেটা পায়। GoatCounter ভিজিট গণনা করে। GitHub পরিসংখ্যান দেয়। মতামত Google Forms বা GitHub-এ যায়। Google লগইন শুধু অনুমোদিত প্রাপ্তবয়স্কদের AI অ্যাক্সেসের জন্য। প্রশ্ন ও ফাইল সার্ভার হয়ে Google Gemini-তে যায়। ব্যক্তিগত তথ্য দেবেন না।|Budgets, stars and up to 60 calculations stay in this browser, visible to other users of it. Clear site data to erase them. Sharing sends data to your chosen app. GoatCounter counts page visits. GitHub supplies stats. Google Forms and GitHub receive feedback you submit. Google sign-in is for approved adult AI access. Submitted AI questions and files go through the server to Google Gemini. Avoid sensitive information."],
+["ব্যবহারের শর্ত|Terms & conditions","শিক্ষা ও প্রাথমিক হিসাবের জন্য ব্যবহার করুন। দর, মাপ ও ফল স্বাধীনভাবে যাচাই করুন। কেবল অনুমোদিত ফাইল দিন। অন্য ব্যবহারকারীর তথ্য প্রকাশ করবেন না।|Use for learning and preliminary estimates. Verify prices, measurements and results. Submit authorised files only. Respect others’ privacy."],
+["প্রকৌশল সতর্কতা|Engineering disclaimer","মডেলগুলো সরলীকৃত। নকশা, শক্তি বা বিধিমালা যাচাই করে না। নির্মাণের আগে যোগ্য প্রকৌশলীর পর্যালোচনা প্রয়োজন।|Simplified models do not certify structural capacity, designs or code compliance. Obtain qualified engineering review before construction."],
+["প্রশ্ন ও উত্তর|FAQ","বাজেটে কাজ যোগ করে দর দিন। PDF চাপলে প্রিন্ট উইন্ডো থেকে Save as PDF বাছুন। একই কাজের জন্য ক্ষেত্রফলভিত্তিক খরচ ও আলাদা উপকরণের খরচ দুবার যোগ করবেন না।|Add items to BOQ and enter rates. Use PDF then Save as PDF in the print window. Avoid counting both a floor-area allowance and its underlying item costs."],
+["যোগাযোগ ও সহায়তা|Contact & support","নিচের মতামত ফর্মে আপনার প্রশ্ন ও রেটিং দিন।|Use the feedback form below for questions and ratings."],
+["ত্রুটি জানান|Report a bug","সমস্যা তৈরির ধাপ, প্রত্যাশিত ফল, পাওয়া ফল ও ব্রাউজারের নাম লিখুন। GitHub ইস্যু প্রকাশ্য হতে পারে।|Include steps, expected and actual results and browser name. GitHub issues may be public."]]
+const routes=["about","privacy","terms","disclaimer","faq","contact","bug"]
+function info(j=0){
+box.innerHTML=`<div class="cqchips">${guides.map(([s],i)=>`<a href="#${routes[i]}" aria-current="${j===i?"page":"false"}">${t(s)}</a>`).join("")}</div><h2>${t(guides[j][0])}</h2><p>${t(guides[j][1])}</p>`+[link("https://github.com/5tanvir5","ডেভেলপার|Developer"),link("https://policies.google.com/privacy","Google নীতি|Google policy"),link(repo+"/blob/main/LICENSE","লাইসেন্স|License"),"",btn("guidebook","বাজেট|BOQ"),btn("cqfb","মতামত ও রেটিং|Feedback & rating"),link(repo+"/issues/new","GitHub ইস্যু খুলুন|Open GitHub issue")][j]
+if($("cqfb"))$("cqfb").onclick=()=>$("feedback").click()
+if($("guidebook"))$("guidebook").onclick=()=>{show(-1);openTab(6)}
+box.querySelectorAll(".cqchips a").forEach((a,k)=>a.onclick=e=>{e.preventDefault();route(k)})
+}
+function route(j){history.pushState(null,"","#"+routes[j]);show(4);box.scrollIntoView()}
+function checkRoute(){const j=routes.indexOf(location.hash.slice(1));if(j>=0){show(4);box.scrollIntoView()}else show(-1)}
+window.addEventListener("popstate",checkRoute)
+const modes=["প্রকৌশল সহকারী|Engineering assistant","ড্রয়িং বিশ্লেষণ|Drawing analysis","প্রকল্প রিপোর্ট|Project report","উপকরণ হিসাব|Material estimate","PDF প্রশ্নোত্তর|PDF Q&A"]
+let aiMode=0
+function searchMenu(){
+const bar=$("finder")
+bar.innerHTML=`<div class="cqsearch"><input type="search" id="searchall" aria-label="Search" placeholder="${t("টুল, গবেষণা বা সহায়তা খুঁজুন…|Search tools, papers or help…")}"><select aria-label="Filter" id="filterall">${["সব|All","হিসাব|Tools","প্রকল্প|Projects","গবেষণা|Research","এআই|AI","সহায়তা|Help"].map(x=>`<option>${t(x)}</option>`).join("")}</select></div><div id="hits" class="cqchips"></div>`
+const data=[...tasks().map((s,i)=>[s,(i<6||i>=8)?1:2,()=>{show(-1);openTab(i)}]),...cards.map(([s],i)=>[s,1,()=>{focusTool=i;show(5)}]),...guides.map(([s],i)=>[s,5,()=>route(i)]),...modes.map((s,i)=>[s,4,()=>{aiMode=i;show(3)}]),["ভবন মডেল ও ব্যয়|3D building model & cost",1,()=>show(0)],["প্রকল্প তুলনা ইতিহাস|Project comparison history",2,()=>show(1)],...["গবেষণাপত্র|Papers BIM","ডেটা ও কোড|Dataset Python MATLAB","ব্লগ|Blog","পরিসংখ্যান|GitHub statistics"].map(s=>[s,3,()=>show(2)])]
+function refresh(){
+const q=$("searchall").value.toLowerCase().trim(),k=$("filterall").selectedIndex,p=$("hits");p.replaceChildren()
+if(!q&&!k)return
+data.filter(([s,g])=>(!k||k===g)&&q.split(/\s+/).every(x=>s.toLowerCase().includes(x))).forEach(([s,g,fn])=>{let b=document.createElement("button");b.textContent=t(s);b.onclick=()=>{p.replaceChildren();$("searchall").value="";$("filterall").selectedIndex=0;fn();if(page>=0)box.scrollIntoView()};p.append(b)})
+if(!p.children.length)p.textContent=t("কিছু পাওয়া যায়নি|No matches")
+}
+$("searchall").oninput=refresh;$("filterall").onchange=refresh
+}
+function papers(){
+box.insertAdjacentHTML("beforeend",`<h3>${t("গবেষণাপত্র|Research papers")}</h3><ul>${[["2071-1050/14/13/7797","BIM · quantity calculation methods"],["2412-3811/5/6/45","Web architecture · automatic cost calculation"],["2075-5309/16/12/2307","openBIM · early design estimates"]].map(([id,s])=>`<li>${link("https://www.mdpi.com/"+id,s+"|"+s)}</li>`).join("")}</ul><h3>${t("অবদান ও সংস্করণ|Contributors & versions")}</h3><div id="people"></div><p>v1.1 · BOQ, XLSX, PDF → v1.2 · RCC, BBS → Studio · ${t("মডেল, তুলনা ও বিশ্লেষণ|Modelling, comparison and analysis")}</p>${link(repo+"/commits","পরিবর্তনের ইতিহাস|Commit history")} · ${link(repo+"/blob/main/CONTRIBUTING.md","অবদান রাখুন|Contribute")}`)
+let dest=$("people")
+dest.textContent="GitHub · 5tanvir5"
+fetch("https://api.github.com/repos/5tanvir5/CivilQuant/contributors").then(r=>r.json()).then(a=>{if(Array.isArray(a)&&a.length)dest.textContent=a.map(u=>u.login+" ("+u.contributions+")").join(" · ")}).catch(()=>{})
+}
+
+
+for(const id of ['rcc','bbs'])$(id+'Form').addEventListener('submit',()=>{const e=$(id+'Result');if(e.querySelector('h2'))logResult(id.toUpperCase(),e.innerText)})
+searchMenu();checkRoute()
+tabs.forEach(b=>b.addEventListener('click',()=>show(-1)))
+})();</script></body></html>
