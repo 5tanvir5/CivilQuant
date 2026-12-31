@@ -932,7 +932,7 @@ const output=$("machineout")
 try{
 const v=cases[i].map((_,j)=>$("param"+j).valueAsNumber),{rows,lines,note,chart}=compute(i,v)
 cases[i]=v
-const body=rows.map(([s,z,u])=>`<div class="cqmetric">${t(s)} <strong>${num(z,6)} ${u}</strong></div>`).join("")+`<p>${t(note)}</p>`
+const body=rows.map(([s,z,u])=>`<div class="cqmetric">${t(s)} <strong>${num(z,6)} ${u==='50 kg'?t('ব্যাগ × ৫০ কেজি|bags × 50 kg'):u}</strong></div>`).join("")+`<p>${t(note)}</p>`
 if(!slide)output.innerHTML=`<div id="values"></div>`+chart
 $("values").innerHTML=body
 if($("loadslide"))$("loadslide").oninput=e=>{$("param1").value=e.target.value;refresh(true);output.querySelector("polyline").setAttribute("points",compute(i,cases[i]).chart.match(/points="([^"]+)/)[1])}
